@@ -41,7 +41,12 @@ h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.35}
 .topbar .t{font-family:"Nanum Myeongjo",serif;font-weight:800;color:var(--gold2);font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .play{flex:none;font:inherit;font-size:.9rem;font-weight:700;padding:.35rem .9rem;border-radius:3px;border:2px solid var(--gold);color:var(--gold2);background:transparent;cursor:not-allowed;opacity:.85}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem .9rem;padding:.6rem 1rem;font-size:.95rem;border-bottom:1px solid rgba(201,162,74,.35)}
+nav{align-items:center}
 nav a{text-decoration:none;color:var(--cream)}nav a:hover{color:var(--gold2)}
+.hub{text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .95rem;border:1px solid var(--gold);border-radius:3px;color:var(--gold2)!important;font-weight:700;font-size:.92rem;background:rgba(201,162,74,.08)}
+.hub:hover{background:var(--gold);color:var(--ink)!important}
+nav .hub{margin-right:.3rem}
+footer .hub{margin-top:.9rem}
 
 /* 첫 화면 */
 .hero{position:relative;overflow:hidden;text-align:center;padding:3.2rem 1rem 2.4rem;
@@ -138,7 +143,7 @@ details[open] .more{font-size:0}details[open] .more::after{font-size:.8rem}
 .shorts li{break-inside:avoid;padding:.25rem 0;border-bottom:1px solid rgba(201,162,74,.2)}
 .shorts code{color:var(--gold2);font-family:inherit;font-weight:700;margin-right:.4rem}
 footer{border-top:2px solid var(--gold);text-align:center;font-size:.85rem;color:#bfae8c;padding:1.4rem 1rem 2rem}
-@media (max-width:520px){body{font-size:16px}.band b{font-size:1.35rem}section>h2{font-size:1.4rem}.topbar .t{font-size:.9rem}.hero{padding-top:2.2rem}}
+@media (max-width:520px){nav .hub{flex:1 0 100%;justify-content:center;margin:0 0 .2rem}body{font-size:16px}.band b{font-size:1.35rem}section>h2{font-size:1.4rem}.topbar .t{font-size:.9rem}.hero{padding-top:2.2rem}}
 </style>
 </head>
 <body>
@@ -159,6 +164,7 @@ footer{border-top:2px solid var(--gold);text-align:center;font-size:.85rem;color
   <button class="play" type="button" disabled>크랙에서 플레이 · 공개 예정</button>
 </div>
 <nav aria-label="차례">
+  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" width="15" height="18" aria-hidden="true"><path d="M3 23V2h14v21" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 23V5l8-2v20z" fill="currentColor"/><circle cx="11.5" cy="13.5" r="1.1" fill="#100b08"/></svg>다른 이야기 보기</a>
   <a href="#world">이곳은</a><a href="#factions">일곱 조직</a><a href="#people">등장인물</a><a href="#numbers">숫자</a><a href="#places">다니실 곳</a><a href="#start">시작</a>
 </nav>
 
@@ -547,6 +553,7 @@ footer{border-top:2px solid var(--gold);text-align:center;font-size:.85rem;color
 
 <footer>
   〈두 번째 문 뒤의 술집〉 · 크랙(crack.wrtn.ai) 스토리 · 지어낸 도시와 인물의 이야기입니다. 등장인물은 전원 성인입니다.
+  <br><a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" width="15" height="18" aria-hidden="true"><path d="M3 23V2h14v21" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 23V5l8-2v20z" fill="currentColor"/><circle cx="11.5" cy="13.5" r="1.1" fill="#100b08"/></svg>QuinnlyIRL의 다른 이야기 보기</a>
 </footer>
 
 <script>
