@@ -129,6 +129,10 @@ details[open] .more{font-size:0}details[open] .more::after{font-size:.8rem}
 .stat h3{margin:0;font-size:1.2rem}.stat h3 small{font-size:.8rem;color:#cdbf9f;font-weight:400}
 .stat .what{margin:.2rem 0 .3rem}
 .note{text-align:center;color:#cdbf9f;font-size:.92rem;margin-top:1rem}
+.bonds{list-style:none;max-width:760px;margin:1rem auto .6rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.bonds li{flex:1 1 0;min-width:4.2rem;display:flex;flex-direction:column;align-items:center;padding:.55rem .2rem .45rem;background:#0b0806;border:1px solid var(--gold);border-radius:4px}
+.bonds .em{font-size:1.7rem;line-height:1.2}
+.bonds .nm{font-size:.86rem;margin-top:.2rem;color:#e9dcbc}
 
 /* 장소 */
 .places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
@@ -153,8 +157,6 @@ footer{border-top:2px solid var(--gold);text-align:center;font-size:.85rem;color
 footer p{margin:.3rem 0}
 footer .last{font-family:"Nanum Myeongjo",serif;font-size:1rem;color:var(--gold2);margin-bottom:.7rem}
 @media (max-width:520px){body{font-size:16px}.band b{font-size:1.35rem}section>h2{font-size:1.4rem}nav .bar{padding:.3rem .4rem;gap:.3rem}nav a{padding:0 .5rem;font-size:.9rem}nav .play{font-size:.78rem;padding:.35rem .5rem}}
-/* 본문은 양쪽 맞춤(2026-12-07 제작자). 가운데·오른쪽으로 둔 곳은 그대로다 */
-body{text-align:justify}
 </style>
 </head>
 <body>
@@ -191,7 +193,7 @@ body{text-align:justify}
 
 <nav aria-label="차례"><div class="bar">
   <ul>
-    <li><a href="#world">이곳은</a></li><li><a href="#factions">일곱 조직</a></li><li><a href="#places">다니실 곳</a></li><li><a href="#people">등장인물</a></li><li><a href="#start">시작</a></li><li><a href="#numbers">숫자</a></li><li><a href="#cando">할 수 있는 일</a></li><li><a href="#enter">입장</a></li>
+    <li><a href="#world">이곳은</a></li><li><a href="#factions">일곱 조직</a></li><li><a href="#places">다니실 곳</a></li><li><a href="#people">등장인물</a></li><li><a href="#start">시작</a></li><li><a href="#numbers">숫자</a></li><li><a href="#bonds">관계</a></li><li><a href="#cando">할 수 있는 일</a></li><li><a href="#enter">입장</a></li>
   </ul>
   <button class="play" type="button" disabled>크랙에서 플레이<small> · 공개 예정</small></button>
 </div></nav>
@@ -552,12 +554,20 @@ body{text-align:justify}
   <dl><dt>오를 때</dt><dd>손님이 늘고 소문이 나고 큰 술이 들어올 때.</dd><dt>내릴 때</dt><dd>봉투, 조심스러운 장사. 봉투로는 경찰만 줄고 단속국은 줄지 않습니다.</dd><dt>반응</dt><dd>조용하면 순경이 지나가도 서지 않습니다. 오르면 순경이 봉투를 받으러 오고 낯선 손님이 끼어듭니다. 아주 높으면 오늘 밤일 수도 있습니다.</dd></dl></div>
 <div class="stat" style="--c:#2f5a8c"><h3>가게</h3><p class="what">지하 술집과 겉 간판 가게의 꼴입니다.</p>
   <dl><dt>오를 때</dt><dd>수리와 손질(돈이 듭니다).</dd><dt>내릴 때</dt><dd>싸움, 총격, 단속, 불.</dd><dt>반응</dt><dd>낡으면 바닥이 삐걱이고 단골만 참아 줍니다. 무너지면 문을 열어도 손님이 들지 않습니다. 번듯하면 테드가 처음으로 불평을 멈춥니다.</dd></dl></div>
-<div class="stat" style="--c:#74469a"><h3>빚 <small>(달러)</small></h3><p class="what">조직과 사람에게 진 빚의 합입니다. 빌린 곳은 기록 칸의 &#x27;빚진 곳&#x27;에 적힙니다.</p>
+<div class="stat" style="--c:#74469a"><h3>빚 <small>(달러)</small></h3><p class="what">조직과 사람에게 진 빚의 합입니다. 빌린 곳은 기록 칸의 &#x27;거래&#x27; 줄에 적힙니다.</p>
   <dl><dt>오를 때</dt><dd>빌리거나 외상으로 술을 받을 때. 당신이 고르지 않으면 늘지 않습니다.</dd><dt>내릴 때</dt><dd>갚을 때.</dd><dt>반응</dt><dd>쌓이면 수금하는 사람의 말투가 바뀌고, 더 쌓이면 빌려준 조직이 돈 대신 일이나 편을 요구합니다.</dd></dl></div>
 <div class="stat" style="--c:#5a8aa6"><h3>부상</h3><p class="what">주인의 몸이 다친 정도입니다. 높을수록 나쁩니다.</p>
   <dl><dt>오를 때</dt><dd>주먹다짐, 칼, 총.</dd><dt>내릴 때</dt><dd>끼니, 쉼, 하룻밤 잠, 약사의 처치.</dd><dt>반응</dt><dd>다치면 힘쓰는 일에 불리하고 상대가 약점으로 봅니다. 크게 다치면 싸움과 도주가 대개 실패합니다.</dd></dl></div>
   </div>
-  <p class="note">결말 열 가지도 이 줄과 머리줄을 봅니다. 조건은 적지 않습니다.</p>
+  <p class="note">결말 열 가지는 100턴쯤부터 열립니다. 이 줄과 [인연], 겪은 큰일을 적는 [이정표] 줄을 봅니다. 조건은 적지 않습니다.</p>
+</section>
+
+<section id="bonds">
+  <h2>관계의 변화</h2>
+  <p class="intro">기록 칸의 [인연] 줄에 만난 사람마다 당신을 보는 마음이 얼굴 하나로 적힙니다. 숫자는 없습니다. 함께 겪은 큰일 하나에 한 칸씩, 한 사람은 하루에 한 칸까지 오르고, 말이나 선물만으로는 오르지 않습니다. 배신하면 내려갑니다.</p>
+  <ol class="bonds"><li><span class="em">😡</span><span class="nm">적대</span></li><li><span class="em">😒</span><span class="nm">냉담</span></li><li><span class="em">🔒</span><span class="nm">경계</span></li><li><span class="em">🤔</span><span class="nm">탐색</span></li><li><span class="em">😐</span><span class="nm">중립</span></li><li><span class="em">🙂</span><span class="nm">호감</span></li><li><span class="em">🤝</span><span class="nm">신뢰</span></li><li><span class="em">😳</span><span class="nm">연모</span></li><li><span class="em">🥰</span><span class="nm">사랑</span></li></ol>
+  <p class="note">🗝️ 마음을 연 사람. 그 사람만의 계기가 있었던 날 붙고, 떨어지지 않습니다. 😳 위로는 🗝️가 있어야 갑니다.</p>
+  <div class="ledger">[인연]: 테드😐｜돌리🙂｜로잘리아🔒｜오딜🤔🗝️</div>
 </section>
 
 <section id="cando">
@@ -565,7 +575,7 @@ body{text-align:justify}
   <p class="intro">정해진 길은 없습니다. 가게 주인이 할 만한 일은 다 됩니다.</p>
   <div class="cols">
     <div class="box"><h3>술을 들입니다</h3><p>일곱 조직이 저마다 술을 대겠다고 옵니다. 호수 건너 위스키, 동네 양조장의 맥주, 욕조에서 만든 진. 누구의 술을 받고 누구를 돌려보낼지 고르세요.</p></div>
-    <div class="box"><h3>가게를 굴립니다</h3><p>하룻밤 장사를 열고 /마감으로 닫습니다. 무대에 누구를 세울지, 번 돈으로 가게를 고칠지 빚을 갚을지는 주인이 정합니다.</p></div>
+    <div class="box"><h3>가게를 굴립니다</h3><p>하룻밤 장사를 열고 /마감으로 닫습니다. &#x27;사흘 뒤&#x27;라고 적으면 조용한 날을 건너뜁니다. 무대에 누구를 세울지, 번 돈으로 가게를 고칠지 빚을 갚을지는 주인이 정합니다.</p></div>
     <div class="box"><h3>봉투를 돌리거나 버팁니다</h3><p>순경은 주마다 봉투를 받으러 오고, 단속국은 받지 않는 사람을 보냈습니다. 내도 되고 버텨도 됩니다. 값은 기록 칸의 숫자로 돌아옵니다.</p></div>
     <div class="box"><h3>편을 고르거나 고르지 않습니다</h3><p>한 조직의 보호 아래 들어갈 수도, 끝까지 누구의 것도 아닌 가게로 남을 수도 있습니다. 어느 쪽이든 다른 쪽이 압니다.</p></div>
     <div class="box"><h3>선거에 끼어듭니다</h3><p>선거까지 60일. 가게에는 시청 사람도 표를 모으는 사람도 앉습니다. 누구를 밀지, 누구의 부탁을 들어줄지가 선거 날의 결과를 움직입니다.</p></div>
