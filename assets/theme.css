@@ -1,0 +1,72 @@
+/* 〈두 번째 문 뒤의 술집〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-09 두번째문 사이트 새 틀).
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향: 금주법 시대 스피크이지. 검정·버건디 바탕, 아르데코 금박 선, 메뉴판(금 이중 테 상자)과 암호 쪽지(종이) 꼴.
+   장식은 셋: ① 금박 이중 선(머리 띠 아래, 절 머리) ② 메뉴판 상자(금 이중 테, 각진 모서리) ③ 암호 쪽지(역할의 신청서 보기).
+   대비: 글 #f1e6cf/바탕 #120a0d 15.8:1, 흐린 글 #bcab8f/판 #2a181d 7.5:1, 금 #d9b45f/바탕 9.9:1, 어두운 글 #1a0f08/금 9.5:1,
+   장미 #e2788a/판 #2a181d 5.8:1, 쪽지 글 #2a1a12/종이 #f1e6cf 13.5:1, 쪽지 흐린 글 #6a5440/종이 5.7:1. */
+:root{
+  --bg:#120a0d; --panel:#1d1115; --panel2:#2a181d; --line:rgba(217,180,95,.28);
+  --text:#f1e6cf; --muted:#bcab8f; --accent:#d9b45f; --accent-ink:#1a0f08; --accent2:#e2788a;
+  --burg:#6b1d2a; --paper:#f1e6cf; --paper-ink:#2a1a12; --paper-muted:#6a5440;
+  --gold-line:rgba(217,180,95,.55);
+  --font-head:"Nanum Myeongjo","Noto Sans KR",serif;
+  --font-label:"Josefin Sans","Noto Sans KR",sans-serif;
+  --label-track:.24em;
+  --radius:2px; --btn-radius:2px; --chip-radius:0;
+  --frame:1px solid var(--gold-line);
+  /* 아르데코 마름모 격자(금빛 1px, 아주 옅게) 위에 아래쪽으로 버건디가 번지는 바탕 */
+  --bg-art:linear-gradient(180deg,rgba(107,29,42,.0) 0,rgba(107,29,42,.22) 100%),
+           repeating-linear-gradient(45deg,rgba(217,180,95,.05) 0 1px,transparent 1px 34px),
+           repeating-linear-gradient(-45deg,rgba(217,180,95,.05) 0 1px,transparent 1px 34px);
+  --head-mark:"◆ ";
+}
+h1,h2,h3,h4,.pm h3,.brand,.hero .one,.pcard .nm b{font-weight:800}
+.hero .one{font-weight:800}
+
+/* ① 금박 이중 선: 머리 띠 아래와 절 머리 */
+.topbar{border-bottom:1px solid var(--gold-line);box-shadow:0 3px 0 -1px var(--bg),0 4px 0 -1px var(--gold-line)}
+.sec-head{padding-bottom:1rem;border-bottom:1px solid var(--gold-line);position:relative}
+.sec-head::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid rgba(217,180,95,.3)}
+.sec-head .idx{color:var(--accent2)}
+.sec-head h2{letter-spacing:.02em}
+.strip{border-color:var(--gold-line)}
+.strip b{color:var(--accent)}
+.enter{border-color:var(--gold-line);box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px rgba(217,180,95,.3)}
+
+/* ② 메뉴판 상자: 금 이중 테 */
+.box,.fac,.stat,.cmd,.ladder li,.form{border:1px solid var(--gold-line);box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px rgba(217,180,95,.28)}
+.box,.fac,.stat{padding:clamp(18px,2.2vw,28px)}
+.fac,.stat{border-top-width:3px;border-top-color:var(--fc,var(--accent))}
+.fac .em{opacity:1;filter:drop-shadow(0 0 0 transparent)}
+.pcard .ph,.hero figure,.place figure{box-shadow:0 0 0 3px var(--bg),0 0 0 4px rgba(217,180,95,.4)}
+.pcard:hover .ph{border-color:var(--accent)}
+.filters button,.ptabs button{border-color:var(--gold-line);letter-spacing:.02em}
+.ptabs button small{font-family:var(--font-label);letter-spacing:.14em}
+.who button,.place .who button,.pm .ties button,.pm .chips span,.tag{border-radius:0;border-color:var(--gold-line)}
+.pm .chips span{background:transparent;color:var(--accent)}
+dialog.pm{box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--gold-line)}
+.code{background:#0a0507;border-color:var(--gold-line);color:#efe0bd;box-shadow:inset 0 0 0 4px #0a0507,inset 0 0 0 5px rgba(217,180,95,.28)}
+.manual>header .n{color:var(--accent2)}
+.manual{border-top-color:var(--gold-line)}
+
+/* ③ 암호 쪽지: 역할 카드의 신청서 보기 */
+.role-card pre{background:var(--paper);color:var(--paper-ink);border:1px solid #b9a07a;border-radius:0;
+  background-image:repeating-linear-gradient(180deg,transparent 0 1.55rem,rgba(106,84,64,.22) 1.55rem calc(1.55rem + 1px));line-height:1.55rem;
+  box-shadow:3px 3px 0 rgba(0,0,0,.45);font-family:"Nanum Myeongjo",serif}
+.role-card .pic{background:radial-gradient(ellipse at 50% 120%,rgba(217,180,95,.28),transparent 65%),var(--burg);display:grid;place-items:center}
+.role-card .pic img{width:96px;height:96px;object-fit:contain}
+.form{background:var(--paper);color:var(--paper-ink);border-color:#b9a07a;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+.form dt{color:var(--paper-muted)}
+.form h4{color:var(--paper-ink)}
+
+/* 장소 그림 자리: 그 곳 진영의 문양을 놓은 판 */
+.place figure.plate{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,rgba(217,180,95,.25),transparent 60%),linear-gradient(160deg,var(--fc,var(--burg)),#120a0d 130%)}
+.place figure.plate img{width:auto;height:46%;max-width:60%;object-fit:contain}
+
+/* 첫 화면의 그림: 문 하나와 그 안의 두 번째 문(그림 파일 없이 SVG) */
+.hero figure.deco{background:radial-gradient(ellipse at 50% 110%,rgba(217,180,95,.35),transparent 62%),linear-gradient(180deg,#1c0e12,var(--burg) 140%)}
+.hero figure.deco svg{width:100%;height:100%;display:block}
+.hero figcaption{background:linear-gradient(transparent,rgba(10,5,7,.88))}
+.hero figcaption b{font-weight:800}
+
+@media (max-width:640px){.role-card .pic img{width:72px;height:72px}}

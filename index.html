@@ -1,630 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>두 번째 문 뒤의 술집 | 벨워터 밤 안내</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두 번째 문 뒤의 술집 · 벨워터 밤 안내</title>
 <meta name="description" content="1920년대 금주법 시대, 국경 호숫가 도시 벨워터의 지하 술집. 일곱 조직과 시장 선거 사이에서 가게를 지키는 이야기.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="두 번째 문 뒤의 술집">
+<meta property="og:description" content="술이 법으로 금지된 시대, 벨워터에는 술이 한 방울도 없습니다. 겉으로는요.">
+<meta property="og:image" content="images/title-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/crack-site.css?v=202612091853">
+<link rel="stylesheet" href="assets/theme.css?v=202612091853">
 <style>
-:root{--night:#100b08;--wood:#22160f;--wood2:#2d1d14;--gold:#c9a24a;--gold2:#e7c873;--cream:#efe4c9;--paper:#f4ecd8;--ink:#20160f;--faded:#6e5d4b;--wine:#6b1d28;--amber:#e9a64b}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--night);color:var(--cream);font-family:"Gowun Batang",serif;font-size:17px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word;
-  background-image:repeating-linear-gradient(90deg,rgba(201,162,74,.045) 0 1px,transparent 1px 46px),linear-gradient(180deg,#140e0a,#0c0806)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.35}
-.gated{overflow:hidden}
-
-/* 입장: 문과 엿보는 창 */
-#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#2a1a10 0,#0b0705 70%);padding:1rem}
-#gate[hidden]{display:none}
-.door{position:relative;width:min(340px,86vw);aspect-ratio:3/5;background:linear-gradient(90deg,#3a2416,#4a2f1c 50%,#3a2416);border:6px solid #1a0f09;border-radius:6px 6px 2px 2px;box-shadow:0 0 0 2px var(--gold) inset,0 30px 60px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:center;padding:2.2rem 1.2rem 1.4rem;text-align:center}
-.door::before,.door::after{content:"";position:absolute;left:12%;right:12%;border:2px solid rgba(201,162,74,.45)}
-.door::before{top:34%;height:26%}.door::after{top:66%;height:24%}
-.slot{position:relative;width:62%;height:42px;background:#0b0705;border:3px solid var(--gold);border-radius:3px;overflow:hidden;margin-bottom:1.1rem}
-.slot i{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(233,166,75,.85),rgba(120,60,20,.2) 70%)}
-.slot b{position:absolute;inset:0;background:#2c1b11;transition:transform .7s ease}
-.door.open .slot b{transform:translateX(-102%)}
-.door h1{font-size:1.05rem;color:var(--gold2);margin:0 0 .3rem;letter-spacing:.04em}
-.door p{font-size:.92rem;color:var(--cream);margin:0 0 .4rem}
-.knob{position:absolute;right:11%;top:56%;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #1a0f09}
-.door button{position:relative;z-index:1;margin-top:auto;font:inherit;font-weight:700;font-size:1.02rem;background:var(--gold);color:var(--ink);border:0;border-radius:3px;padding:.7rem 1.3rem;cursor:pointer;box-shadow:0 0 0 2px #1a0f09,0 0 0 4px var(--gold)}
-.door button:hover{background:var(--gold2)}
-
-/* 허브 단추와 차례 띠 (제작가이드 8-2의 공통 꼴) */
-header{position:relative;padding-top:3.6rem}
-.hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--cream);background:rgba(0,0,0,.35)}
-.hub svg{width:17px;height:20px;flex:none}
-.hub:hover,.hub:focus-visible{color:var(--night);background:var(--gold)}
-footer .hubline{margin:.6rem 0 0}
-footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--gold2)}
-nav{position:sticky;top:0;z-index:20;background:rgba(12,8,6,.95);border-top:1px solid rgba(201,162,74,.35);border-bottom:2px solid var(--gold);backdrop-filter:blur(4px)}
-nav .bar{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem}
-nav ul{list-style:none;display:flex;gap:.1rem;margin:0;padding:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
-nav ul::-webkit-scrollbar{display:none}
-nav a{display:flex;align-items:center;min-height:40px;padding:0 .6rem;white-space:nowrap;text-decoration:none;color:var(--cream);font-size:.95rem}
-nav a:hover,nav a:focus-visible{color:var(--gold2)}
-.play{flex:none;font:inherit;font-size:.9rem;font-weight:700;padding:.4rem .9rem;border-radius:3px;border:2px solid var(--gold);color:var(--gold2);background:transparent;cursor:not-allowed;opacity:.85;white-space:nowrap}
-.play small{font-size:.8em;font-weight:400}
-.enter{text-align:center}
-.enter .play{font-size:1.15rem;padding:.8rem 1.8rem;margin-top:.4rem}
-.enter .when{margin:.7rem 0 0;font-size:.9rem;color:#cdbf9f}
-
-/* 첫 화면 */
-.hero{position:relative;overflow:hidden;text-align:center;padding:3.6rem 1rem 2.4rem;
-  background:radial-gradient(ellipse at 50% 115%,rgba(233,166,75,.28),transparent 60%),
-  repeating-conic-gradient(from 180deg at 50% 112%,rgba(201,162,74,.16) 0 3deg,transparent 3deg 12deg),
-  linear-gradient(180deg,#1a110b,#100b08)}
-.hero img{width:min(560px,92%);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
-.hero .lead{max-width:36em;margin:1rem auto 0;font-size:1.08rem}
-.band{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:1.8rem auto 0;max-width:760px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
-.band div{flex:1 1 120px;padding:.6rem .4rem;border-right:1px solid rgba(201,162,74,.35)}
-.band div:last-child{border-right:0}
-.band b{display:block;font-family:"Nanum Myeongjo",serif;font-size:1.7rem;color:var(--gold2);line-height:1.2}
-.band span{font-size:.85rem;color:#cdbf9f}
-
-/* 신문 1면 */
-.paper{max-width:760px;margin:2rem auto 0;background:var(--paper);color:var(--ink);padding:1rem 1.3rem 1.1rem;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.5);transform:rotate(-.6deg)}
-.paper .mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--ink);padding-bottom:.2rem;font-size:.8rem;color:var(--faded)}
-.paper .mast b{font-family:"Nanum Myeongjo",serif;font-size:1.35rem;color:var(--ink);letter-spacing:.06em}
-.paper h2{font-size:1.35rem;margin:.5rem 0 .2rem}
-.paper p{margin:.2rem 0;font-size:.95rem}
-.paper .rumor{border-top:1px solid #b9a98b;margin-top:.5rem;padding-top:.4rem;color:var(--faded);font-size:.9rem}
-
-/* 공통 절 */
-main{max-width:1060px;margin:0 auto;padding:0 1rem 3rem}
-section{margin-top:3.2rem;scroll-margin-top:4.2rem}
-section>h2{font-size:1.65rem;color:var(--gold2);text-align:center;margin:0 0 .3rem}
-section>h2::before,section>h2::after{content:"◆";font-size:.7rem;vertical-align:middle;margin:0 .7rem;color:var(--gold)}
-.intro{max-width:40em;margin:0 auto 1.4rem;text-align:center;color:#ddd0b2}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}
-.box{background:linear-gradient(180deg,var(--wood2),var(--wood));border:1px solid rgba(201,162,74,.45);border-radius:4px;padding:1.1rem 1.2rem}
-.box h3{margin:.1rem 0 .5rem;color:var(--gold2);font-size:1.15rem}
-.box p{margin:.4rem 0}
-.box ul{margin:.3rem 0;padding-left:1.2rem}
-.you{border:2px solid var(--gold);background:linear-gradient(180deg,#3a2414,#26170e)}
-
-/* 조직 */
-.factions{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
-.faction{background:var(--wood);border:1px solid rgba(201,162,74,.35);border-top:6px solid var(--c);border-radius:4px;padding:1rem 1.1rem}
-.faction h3{margin:0;font-size:1.2rem;color:var(--cream)}
-.faction .where{margin:.1rem 0 .5rem;color:var(--gold2);font-size:.9rem}
-dl{margin:0}
-dt{font-weight:700;color:var(--gold);font-size:.88rem;margin-top:.45rem}
-dd{margin:0}
-.ties{max-width:48em;margin:1.2rem auto 0;text-align:center;color:#ddd0b2}
-
-/* 인물 */
-.filter{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:0 0 1rem}
-.filter button{font:inherit;font-size:.92rem;padding:.3rem .85rem;border-radius:3px;border:1px solid var(--gold);background:transparent;color:var(--cream);cursor:pointer}
-.filter button[aria-pressed="true"]{background:var(--gold);color:var(--ink);font-weight:700}
-.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.9rem;align-items:start}
-.person[hidden]{display:none}
-.person details{background:var(--paper);color:var(--ink);border-left:8px solid var(--c);border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
-.person summary{list-style:none;cursor:pointer;padding:.85rem 1rem .8rem;display:flex;flex-direction:column}
-.person summary::-webkit-details-marker{display:none}
-.badge{align-self:flex-start;font-size:.75rem;font-weight:700;color:#fff;background:var(--c);padding:.05rem .5rem;border-radius:2px;margin-bottom:.3rem}
-.nm{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.25rem;line-height:1.3}
-.meta{font-size:.85rem;color:var(--faded)}
-.role{font-size:.92rem;margin-top:.2rem}
-.say{margin-top:.5rem;font-style:italic;color:#4b3424;border-top:1px dashed #c6b593;padding-top:.45rem}
-.more{align-self:flex-end;font-size:.8rem;color:var(--faded);margin-top:.3rem}
-.more::after{content:" ▾"}
-details[open] .more::after{content:" ▴"}
-details[open] .more{font-size:0}details[open] .more::after{font-size:.8rem}
-.person dl{padding:0 1rem 1rem;border-top:1px solid #d9cba9}
-.person dt{color:var(--wine)}
-.nopic{text-align:center;color:#bfae8c;font-size:.9rem;margin:-.4rem 0 1rem}
-
-/* 수치 */
-.ledger{max-width:760px;margin:0 auto 1.2rem;background:#0b0806;border:1px solid var(--gold);border-radius:4px;padding:.9rem 1rem;font-family:ui-monospace,"D2Coding","Noto Sans Mono",monospace;font-size:.86rem;line-height:1.65;color:#e9dcbc;overflow-x:auto;white-space:pre-wrap;word-break:keep-all}
-.cap{text-align:center;font-size:.88rem;color:var(--gold2);margin:.2rem 0 .3rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:1.4rem}
-.stat{background:var(--wood);border:1px solid rgba(201,162,74,.35);border-left:6px solid var(--c);border-radius:4px;padding:.9rem 1.1rem}
-.stat h3{margin:0;font-size:1.2rem}.stat h3 small{font-size:.8rem;color:#cdbf9f;font-weight:400}
-.stat .what{margin:.2rem 0 .3rem}
-.note{text-align:center;color:#cdbf9f;font-size:.92rem;margin-top:1rem}
-.bonds{list-style:none;max-width:760px;margin:1rem auto .6rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
-.bonds li{flex:1 1 0;min-width:4.2rem;display:flex;flex-direction:column;align-items:center;padding:.55rem .2rem .45rem;background:#0b0806;border:1px solid var(--gold);border-radius:4px}
-.bonds .em{font-size:1.7rem;line-height:1.2}
-.bonds .nm{font-size:.86rem;margin-top:.2rem;color:#e9dcbc}
-
-/* 장소 */
-.places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
-.place{position:relative;background:linear-gradient(160deg,var(--wood2),#140d09);border:1px solid rgba(201,162,74,.35);border-radius:4px;padding:1rem 1.1rem 1rem 1.3rem;overflow:hidden}
-.place::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
-.place h3{margin:0;font-size:1.15rem}
-.place .who{margin:.05rem 0 .4rem;font-size:.85rem;color:var(--gold2)}
-.place p{margin:0}
-
-/* 신청서 */
-.form{max-width:620px;margin:0 auto;background:var(--paper);color:var(--ink);padding:1.2rem 1.4rem;box-shadow:0 10px 26px rgba(0,0,0,.5);border:1px solid #b9a98b}
-.form h3{text-align:center;margin:0 0 .2rem;font-size:1.15rem}
-.form .sub{text-align:center;font-size:.85rem;color:var(--faded);margin:0 0 .8rem}
-.form .row{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;border-bottom:1px solid #c9b994;padding:.35rem 0;font-size:.95rem}
-.form .row span{color:var(--faded)}
-.form .back{margin-top:.8rem;padding:.6rem .8rem;background:#ebe0c4;border:1px dashed #a8946c;font-family:"Gowun Batang",serif}
-.form .back b{display:block;font-size:.85rem;color:var(--wine)}
-.shorts{list-style:none;padding:0;margin:0;columns:2 280px;column-gap:1.5rem}
-.shorts li{break-inside:avoid;padding:.25rem 0;border-bottom:1px solid rgba(201,162,74,.2)}
-.shorts code{color:var(--gold2);font-family:inherit;font-weight:700;margin-right:.4rem}
-footer{border-top:2px solid var(--gold);text-align:center;font-size:.85rem;color:#bfae8c;padding:1.4rem 1rem 2rem}
-footer p{margin:.3rem 0}
-footer .last{font-family:"Nanum Myeongjo",serif;font-size:1rem;color:var(--gold2);margin-bottom:.7rem}
-@media (max-width:520px){body{font-size:16px}.band b{font-size:1.35rem}section>h2{font-size:1.4rem}nav .bar{padding:.3rem .4rem;gap:.3rem}nav a{padding:0 .5rem;font-size:.9rem}nav .play{font-size:.78rem;padding:.35rem .5rem}}
+.who{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.who button{min-height:36px;padding:0 .75rem;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-size:.86rem}
+.who button:hover{border-color:var(--accent);color:var(--accent)}
+.paperbox{margin-top:1rem}
+.paperbox .mast{display:flex;justify-content:space-between;gap:.6rem;font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.stat small{font-size:.8rem}
 </style>
 </head>
 <body>
-
-<div id="gate" hidden>
-  <div class="door" id="door">
-    <div class="slot" aria-hidden="true"><i></i><b></b></div>
-    <h1>이발소 안쪽, 벽장의 두 번째 문</h1>
-    <p>엿보는 창 너머로 누군가 당신의 얼굴을 봅니다.</p>
-    <p>오늘 밤은 암호가 필요 없습니다.</p>
-    <span class="knob" aria-hidden="true"></span>
-    <button type="button" id="enter">두 번째 문을 연다</button>
-  </div>
+<header class="topbar"><div class="wrap">
+<a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
+<a class="brand" href="#top">두 번째 문 뒤의 술집<small>BEHIND THE SECOND DOOR</small></a>
+<nav class="toc" aria-label="차례"><a href="#world">이곳은</a><a href="#factions">일곱 조직</a><a href="#people">등장인물</a><a href="#roles">역할</a><a href="#places">다니실 곳</a><a href="#guide">이용 안내</a></nav>
+<a class="play" aria-disabled="true" role="link"><span class="long">크랙에서 플레이 · </span>공개 예정</a>
+</div></header>
+<main id="top">
+<section class="hero" aria-label="소개"><div class="wrap">
+<div>
+<div class="eyebrow">1920년대 · 금주법 · 국경 호숫가 도시 벨워터</div>
+<h1 class="sr">두 번째 문 뒤의 술집</h1>
+<img class="logo" src="images/title-logo.webp" alt="두 번째 문 뒤의 술집" width="829" height="391">
+<p class="one">술이 법으로 금지된 시대.<br>벨워터에는 술이 한 방울도 없습니다.<br>겉으로는요.</p>
+<p class="desc">당신은 지하 술집의 주인입니다. 일곱 조직이 술을 대겠다고, 보호비를 받겠다고 문을 두드리고, 시장 선거까지는 60일입니다. 누구의 술을 받을지, 누구 편에 설지 당신이 정합니다. 무거운 밤이 여섯이면 웃는 밤이 넷입니다.</p>
+<div class="btns"><a class="btn" href="#people">등장인물 스무 명 보기 ↓</a><a class="btn" href="#guide">시작하는 법</a></div>
 </div>
-
-<header class="hero">
-  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
-  <img src="images/title-logo.webp" width="829" height="391" alt="두 번째 문 뒤의 술집">
-  <p class="lead">1920년대, 술이 법으로 금지된 시대. 국경 호숫가 항구 도시 벨워터에는 술이 한 방울도 없습니다. 겉으로는요.</p>
-  <div class="band" role="list">
-    <div role="listitem"><b>20</b><span>등장인물</span></div>
-    <div role="listitem"><b>7</b><span>조직</span></div>
-    <div role="listitem"><b>9</b><span>다니실 곳</span></div>
-    <div role="listitem"><b>10</b><span>엔딩</span></div>
-    <div role="listitem"><b>60일</b><span>선거까지</span></div>
-  </div>
-  <article class="paper" aria-label="오늘의 신문">
-    <div class="mast"><span>1면</span><b>벨워터 신문</b><span>선거까지 60일</span></div>
-    <h2>위트컴 시장 “벨워터는 마르지 않는다”</h2>
-    <p>재선에 나선 해럴드 위트컴 시장이 법원 광장 연단에서 금주를 지키겠다고 약속했다. 개혁파 후보 그레이스 브레넌은 같은 날 부두 6구에서 “표는 칠면조로 사는 것이 아니다”라고 맞섰다.</p>
-    <p class="rumor">수군거림: 시장이 어제 어느 가게에서 진을 석 잔 마셨다더라.</p>
-  </article>
-</header>
-
-<nav aria-label="차례"><div class="bar">
-  <ul>
-    <li><a href="#world">이곳은</a></li><li><a href="#factions">일곱 조직</a></li><li><a href="#places">다니실 곳</a></li><li><a href="#people">등장인물</a></li><li><a href="#start">시작</a></li><li><a href="#numbers">숫자</a></li><li><a href="#bonds">관계</a></li><li><a href="#cando">할 수 있는 일</a></li><li><a href="#enter">입장</a></li>
-  </ul>
-  <button class="play" type="button" disabled>크랙에서 플레이<small> · 공개 예정</small></button>
-</div></nav>
-
-<main>
-
-<section id="world">
-  <h2>이곳은 어디인가요</h2>
-  <p class="intro">벨워터는 지어낸 도시입니다. 실존 조직과 인물은 나오지 않습니다.</p>
-  <div class="cols">
-    <div class="box"><h3>어쩌다 이렇게 됐나요</h3>
-      <p>1920년 1월, 술을 만들고 팔고 나르는 일이 나라 전체에서 금지됐습니다. 금주 운동은 술이 가난과 폭력의 뿌리라고 했습니다.</p>
-      <p>술은 사라지지 않았습니다. 살롱이 문을 닫자 그 자리에 간판 없는 지하 술집이 생겼고, 술을 대는 일은 조직의 사업이 됐습니다.</p>
-      <p>벨워터는 국경 호수 태로 호를 낀 공장과 부두와 철도의 도시입니다. 호수 건너는 술이 합법인 나라입니다. 밤마다 고깃배가 위스키를 싣고 건너오고, 겨울에 호수가 얼면 차와 썰매가 얼음 위로 건너옵니다.</p></div>
-    <div class="box"><h3>사람들은 어떻게 사나요</h3>
-      <p>동네마다 말과 성당과 가게가 다릅니다. 이탈리아계의 바인가, 아일랜드계의 부두 6구, 유대계의 홀리스가, 남부에서 올라온 흑인들의 시카모어 힐, 중국계의 등불 골목, 독일계의 린든 하이츠.</p>
-      <p>공장은 이민자를 맨 뒤에 세우고 은행은 돈을 빌려주지 않습니다. 그래서 동네마다 서로 돕는 모임이 생겼고, 그 가운데 몇이 조직이 됐습니다. 일자리와 석탄과 장례비를 주던 곳이 보호비를 걷고 술을 나르고 표를 모읍니다. 같은 동네에도 조직을 싫어하는 사람이 많습니다.</p></div>
-    <div class="box"><h3>밤의 규칙</h3>
-      <ul>
-        <li>술 한 잔은 50센트에서 1달러. 호수 건너 위스키는 비싸고 욕조에서 만든 진은 쌉니다.</li>
-        <li>약국은 의사 처방이 있으면 약용 위스키를 합법으로 팝니다.</li>
-        <li>보호비는 조직이 가게를 지켜 준다는 값입니다. 안 내면 유리창이 깨집니다.</li>
-        <li>경찰 봉투는 주마다 돕니다.</li>
-        <li>숫자 도박은 신문에 나는 숫자의 끝 세 자리를 맞히는 놀이이고, 동전 몇 닢으로 겁니다.</li>
-        <li>요즘 부두에서는 싸구려 밀주를 마신 사람이 눈이 멀었다는 소문이 돕니다. 바텐더들은 그런 술을 '독'이라고 부릅니다.</li>
-      </ul></div>
-    <div class="box"><h3>지금 벨워터에서는</h3>
-      <p>시장 선거까지 60일. 현직 해럴드 위트컴은 낮에 금주를 외치고, 개혁파 그레이스 브레넌은 표를 사고파는 일과 싸웁니다.</p>
-      <p>누가 당선되느냐에 따라 경찰과 단속이 바뀝니다. 그래서 조직들이 표와 돈으로 다툽니다.</p></div>
-    <div class="box you"><h3>당신의 자리</h3>
-      <p>당신은 지하 술집의 주인입니다. 겉으로는 이발소나 꽃집, 안쪽 벽장의 두 번째 문을 열면 계단이 있습니다.</p>
-      <p>일곱 조직이 술을 대겠다고, 보호비를 받겠다고 문을 두드립니다. 어느 조직의 술을 받느냐가 곧 편을 고르는 일입니다. 한쪽과 가까워지면 다른 쪽이 압니다.</p>
-      <p>손님은 부두 노동자부터 시청 사람까지 섞이고, 서로 못 본 척하는 것이 이 가게의 예의입니다.</p></div>
-  </div>
+<figure class="deco"><svg viewBox="0 0 832 1040" role="img" aria-label="아치 문 안쪽에 또 하나의 문이 있는 그림" preserveAspectRatio="xMidYMid slice"><g stroke="#d9b45f" stroke-opacity=".16" stroke-width="2"><line x1="416" y1="1040" x2="1672" y2="704"/><line x1="416" y1="1040" x2="1594" y2="491"/><line x1="416" y1="1040" x2="1481" y2="294"/><line x1="416" y1="1040" x2="1335" y2="121"/><line x1="416" y1="1040" x2="1162" y2="-25"/><line x1="416" y1="1040" x2="965" y2="-138"/><line x1="416" y1="1040" x2="752" y2="-216"/><line x1="416" y1="1040" x2="529" y2="-255"/><line x1="416" y1="1040" x2="303" y2="-255"/><line x1="416" y1="1040" x2="80" y2="-216"/><line x1="416" y1="1040" x2="-133" y2="-138"/><line x1="416" y1="1040" x2="-330" y2="-25"/><line x1="416" y1="1040" x2="-503" y2="121"/><line x1="416" y1="1040" x2="-649" y2="294"/><line x1="416" y1="1040" x2="-762" y2="491"/><line x1="416" y1="1040" x2="-840" y2="704"/></g><g fill="none" stroke="#d9b45f" stroke-width="3"><path d="M196 960V430a220 220 0 0 1 440 0V960" stroke-width="5"/><path d="M226 960V432a190 190 0 0 1 380 0V960" stroke-opacity=".6"/><path d="M166 960h500" stroke-width="5"/><path d="M146 990h540M126 1020h580" stroke-opacity=".5"/><path d="M316 960V560a100 100 0 0 1 200 0V960" fill="#120a0d" stroke-width="4"/><path d="M336 960V562a80 80 0 0 1 160 0V960" stroke-opacity=".55"/><rect x="366" y="470" width="100" height="34" rx="3" fill="#2a1118"/><path d="M372 487h88" stroke-opacity=".7"/><path d="M416 520v-70M392 500l-24-30M440 500l24-30" stroke-opacity=".35"/></g><circle cx="480" cy="760" r="9" fill="#d9b45f"/><circle cx="480" cy="760" r="15" fill="none" stroke="#d9b45f" stroke-opacity=".5"/><g fill="#d9b45f"><path d="M416 120l14 26-14 26-14-26z"/><path d="M416 188l8 14-8 14-8-14z" opacity=".6"/></g></svg><figcaption><b>「오늘 밤은 암호가 필요 없습니다.」</b><span>이발소 안쪽 벽장, 두 번째 문의 엿보는 창이 열립니다.</span></figcaption></figure>
+</div>
+<div class="strip"><div class="wrap"><div><b>20</b><span>등장인물</span></div><div><b>7</b><span>조직</span></div><div><b>9</b><span>다니실 곳</span></div><div><b>10</b><span>엔딩</span></div></div></div>
 </section>
 
-<section id="factions">
-  <h2>일곱 조직과 법 쪽</h2>
-  <p class="intro">조직마다 쥔 것과 사정이 다르고, 당신의 가게를 원하는 까닭도 다릅니다.</p>
-  <div class="factions">
-<article class="faction" style="--c:#8c2f39">
-  <h3>베스카리 가문</h3><p class="where">바인가 · 이탈리아계</p>
-  <dl><dt>쥔 것</dt><dd>밀주 유통, 보호비, 상인 공제회</dd><dt>사정</dt><dd>공장은 이탈리아계를 맨 뒤에 세우고 신문은 모두를 갱으로 씁니다. 일자리와 장례를 맡던 공제회가 가문이 됐습니다. 시칠리아 쪽과 나폴리 쪽이 한 지붕 아래 서로를 믿지 않습니다.</dd><dt>가게와는</dt><dd>술과 보호를 함께 대겠다고 합니다. 받으면 바인가 사람들이 손님이 됩니다.</dd><dt>얼굴</dt><dd>로잘리아 베스카리, 에토레 바리알레</dd></dl>
-</article>
-<article class="faction" style="--c:#3f7a4a">
-  <h3>키오 클럽</h3><p class="where">부두 6구 · 아일랜드계</p>
-  <dl><dt>쥔 것</dt><dd>표, 부두 일자리, 경찰 인사, 밀주 보호</dd><dt>사정</dt><dd>굶주림을 피해 건너온 할아버지 세대에게 일자리와 석탄을 주려고 만든 클럽이 표를 사는 기계가 됐습니다. 현직 시장을 세운 곳입니다.</dd><dt>가게와는</dt><dd>선거 기부금과 손님들의 표를 원합니다. 클럽 편에 서면 경찰이 덜 옵니다.</dd><dt>얼굴</dt><dd>데즈먼드 키오, 메이브 키오</dd></dl>
-</article>
-<article class="faction" style="--c:#6f7682">
-  <h3>오스트로프 운수</h3><p class="where">홀리스가 · 유대계</p>
-  <dl><dt>쥔 것</dt><dd>트럭 운송, 도시 안의 술길</dd><dt>사정</dt><dd>셋방 아파트와 의류 공장에서 자란 아이들이 링과 거리에서 이름을 얻었습니다. 늙은 두목 오스트로프는 트럭 열두 대로 도시의 술길을 쥐었습니다.</dd><dt>가게와는</dt><dd>술을 가장 싸고 빠르게 대 줍니다. 반장 새미는 두목 몰래 따로 대 주겠다고 합니다.</dd><dt>얼굴</dt><dd>새미 브로드스키</dd></dl>
-</article>
-<article class="faction" style="--c:#74469a">
-  <h3>힐 은행</h3><p class="where">시카모어 힐 · 흑인</p>
-  <dl><dt>쥔 것</dt><dd>숫자 도박, 그 돈으로 대출과 장학금, 힐의 표</dd><dt>사정</dt><dd>남부에서 올라온 사람들에게 백인 은행은 문을 닫았습니다. 숫자 은행이 가게를 열 돈을 빌려주고 교회 지붕을 고칩니다. 힐의 표가 한 덩어리라 두 후보가 다 찾아옵니다.</dd><dt>가게와는</dt><dd>가게에 숫자 받는 창구를 두자고 합니다. 받으면 힐의 손님이 옵니다.</dd><dt>얼굴</dt><dd>버사 밴스, 재스퍼 로</dd></dl>
-</article>
-<article class="faction" style="--c:#23807a">
-  <h3>기린당</h3><p class="where">등불 골목 · 중국계</p>
-  <dl><dt>쥔 것</dt><dd>상인 회관(일자리, 재판, 고향 송금, 장례), 뒷방 도박장</dd><dt>사정</dt><dd>중국인 배척법 아래 골목은 스스로를 다스려야 했습니다. 가족을 데려올 수 없어 남자들만의 골목이 됐습니다. 회관을 굴리는 돈 일부가 도박장에서 나옵니다.</dd><dt>가게와는</dt><dd>도박장 손님을 가게로 돌려주거나, 가게를 시청 사람과 마주치는 자리로 씁니다.</dd><dt>얼굴</dt><dd>람 궉타이 (조카 아이리스 람은 회관과 맞서는 쪽)</dd></dl>
-</article>
-<article class="faction" style="--c:#b0892f">
-  <h3>린다우어 양조</h3><p class="where">린든 하이츠 · 독일계</p>
-  <dl><dt>쥔 것</dt><dd>겉으로는 니어 비어(합법인 묽은 맥주)와 맥아 시럽, 뒤로는 진짜 맥주</dd><dt>사정</dt><dd>전쟁 때 &#x27;적성 외국인&#x27;으로 몰려 창이 깨지고 선대 주인이 억류됐습니다. 일꾼 마흔 명의 일자리가 걸려 조직들에 맥주를 팝니다.</dd><dt>가게와는</dt><dd>도시에서 진짜 맥주를 대 줄 수 있는 곳은 여기뿐입니다. 받으면 다른 조직의 눈이 갑니다.</dd><dt>얼굴</dt><dd>프리다 린다우어</dd></dl>
-</article>
-<article class="faction" style="--c:#2f5a8c">
-  <h3>생트안 선단</h3><p class="where">호수 건너 생트안 · 프랑스계 캐나다인 어부</p>
-  <dl><dt>쥔 것</dt><dd>고깃배, 겨울의 얼음길</dd><dt>사정</dt><dd>고기값이 떨어져 배를 지키려고 술을 싣기 시작했습니다. 어느 조직에도 속하지 않고 값을 맞추는 쪽에 팝니다.</dd><dt>가게와는</dt><dd>조직을 거치지 않고 바로 대 주겠다고 합니다. 싸고 좋지만 일곱 조직을 모두 건너뛰는 일입니다.</dd><dt>얼굴</dt><dd>오딜 마르샹</dd></dl>
-</article>
-<article class="faction" style="--c:#5d6670">
-  <h3>법 쪽</h3><p class="where">단속국 지부 · 벨워터 경찰 · 시청</p>
-  <dl><dt>쥔 것</dt><dd>단속, 봉투, 선거</dd><dt>사정</dt><dd>요원 봉급은 적고 동료는 다 봉투를 받습니다. 경찰은 클럽이 앉힌 사람들입니다. 시장 선거의 결과가 단속의 세기를 바꿉니다.</dd><dt>가게와는</dt><dd>봉투로는 경찰만 막을 수 있습니다. 단속국은 봉투가 안 통하는 요원이 낄 때 진짜로 옵니다.</dd><dt>얼굴</dt><dd>레오 단티, 오거스트 스미스, 해럴드 위트컴, 그레이스 브레넌</dd></dl>
-</article>
-  </div>
-  <p class="ties">베스카리와 키오 클럽은 시청을 두고 다투고, 키오 클럽과 오스트로프 운수는 부두에서 트럭으로 넘어가는 길목을 나눠 먹습니다. 맥주를 원하는 조직은 다 린든 하이츠를 찾고, 호수 건너 위스키는 일곱 조직이 다 원합니다.</p>
-</section>
+<section class="sec" id="world"><div class="wrap">
+<div class="sec-head"><div><span class="idx">01 / THE CITY OF BELLWATER</span><h2>이곳은 어디인가요<span class="dot">.</span></h2></div><p>벨워터는 지어낸 도시입니다. 실존 조직과 인물은 나오지 않습니다.</p></div>
+<div class="cols" style="--n:2">
+<div class="prose lead">
+<p>1920년 1월, 술을 만들고 팔고 나르는 일이 나라 전체에서 금지됐습니다. 금주 운동은 술이 가난과 폭력의 뿌리라고 했습니다. 술은 사라지지 않았습니다. 살롱이 문을 닫자 그 자리에 간판 없는 지하 술집이 생겼고, 술을 대는 일은 조직의 사업이 됐습니다.</p>
+<p>벨워터는 국경 호수 태로 호를 낀 공장과 부두와 철도의 도시입니다. 호수 건너는 술이 합법인 나라입니다. 밤마다 고깃배가 위스키를 싣고 건너오고, 겨울에 호수가 얼면 차와 썰매가 얼음 위로 건너옵니다.</p>
+<p>동네마다 말과 성당과 가게가 다릅니다. 이탈리아계의 바인가, 아일랜드계의 부두 6구, 유대계의 홀리스가, 남부에서 올라온 흑인들의 시카모어 힐, 중국계의 등불 골목, 독일계의 린든 하이츠.</p>
+</div>
+<div class="prose">
+<h3>밤의 규칙</h3>
+<ul class="ticks">
+<li>술 한 잔은 50센트에서 1달러. 호수 건너 위스키는 비싸고 욕조에서 만든 진은 쌉니다.</li>
+<li>약국은 의사 처방이 있으면 약용 위스키를 합법으로 팝니다.</li>
+<li>보호비는 조직이 가게를 지켜 준다는 값입니다. 안 내면 유리창이 깨집니다.</li>
+<li>경찰 봉투는 주마다 돕니다.</li>
+<li>숫자 도박은 신문에 나는 숫자의 끝 세 자리를 맞히는 놀이이고, 동전 몇 닢으로 겁니다.</li>
+<li>요즘 부두에서는 싸구려 밀주를 마신 사람이 눈이 멀었다는 소문이 돕니다. 바텐더들은 그런 술을 '독'이라고 부릅니다.</li>
+</ul>
+</div>
+</div>
+<div class="cols" style="--n:3;margin-top:2rem">
+<div class="box"><span class="k">PEOPLE</span><h3>사람들은 어떻게 사나요</h3><p>공장은 이민자를 맨 뒤에 세우고 은행은 돈을 빌려주지 않습니다. 그래서 동네마다 서로 돕는 모임이 생겼고, 그 가운데 몇이 조직이 됐습니다. 일자리와 석탄과 장례비를 주던 곳이 보호비를 걷고 술을 나르고 표를 모읍니다. 같은 동네에도 조직을 싫어하는 사람이 많습니다.</p></div>
+<div class="box"><span class="k">ELECTION</span><h3>지금 벨워터에서는</h3><p>시장 선거까지 60일. 현직 해럴드 위트컴은 낮에 금주를 외치고, 개혁파 그레이스 브레넌은 표를 사고파는 일과 싸웁니다. 누가 당선되느냐에 따라 경찰과 단속이 바뀌어, 조직들이 표와 돈으로 다툽니다.</p>
+<div class="paperbox"><div class="mast"><span>벨워터 신문 1면</span><span>선거까지 60일</span></div><p class="muted" style="margin:.4rem 0 0">위트컴 시장 “벨워터는 마르지 않는다”. 수군거림: 시장이 어제 어느 가게에서 진을 석 잔 마셨다더라.</p></div></div>
+<div class="box"><span class="k">YOU</span><h3>당신의 자리</h3><p>당신은 지하 술집의 주인입니다. 겉으로는 이발소나 꽃집, 안쪽 벽장의 두 번째 문을 열면 계단이 있습니다. 어느 조직의 술을 받느냐가 곧 편을 고르는 일이고, 한쪽과 가까워지면 다른 쪽이 압니다. 손님은 부두 노동자부터 시청 사람까지 섞이고, 서로 못 본 척하는 것이 이 가게의 예의입니다.</p></div>
+</div>
+</div></section>
 
-<section id="places">
-  <h2>다니실 곳</h2>
-  <p class="intro">기록 칸 머리줄의 끝에 지금 있는 곳이 적힙니다.</p>
-  <ul class="places">
-<li class="place" style="--c:#c9a24a"><h3>두 번째 문</h3><p class="who">당신의 가게</p><p>낮은 천장 아래 긴 바, 작은 무대와 피아노, 탁자 열댓 개. 문간에는 엿보는 창, 바 뒤 벽 속에는 좋은 술을 숨긴 선반. 뒷문은 골목의 석탄 투입구로 이어집니다.</p></li>
-<li class="place" style="--c:#8c2f39"><h3>바인가</h3><p class="who">베스카리 가문</p><p>성당과 시장과 이탈리아 식료품점. 노인들이 가게 앞에서 카드놀이를 합니다.</p></li>
-<li class="place" style="--c:#3f7a4a"><h3>부두 6구</h3><p class="who">키오 클럽</p><p>부두 노동자의 셋집과 성당과 클럽 회관. 겨울이면 클럽의 석탄이 표가 됩니다.</p></li>
-<li class="place" style="--c:#6f7682"><h3>홀리스가</h3><p class="who">오스트로프 운수</p><p>셋방 아파트와 의류 공장과 회당, 트럭 차고. 아이들이 트럭 짐칸에서 자랍니다.</p></li>
-<li class="place" style="--c:#74469a"><h3>시카모어 힐</h3><p class="who">힐 은행</p><p>교회, 신문사, 재즈 클럽, 이발소와 담배 가게 뒤의 숫자 창구. 백인 경찰은 언덕 아래까지만 옵니다.</p></li>
-<li class="place" style="--c:#23807a"><h3>등불 골목</h3><p class="who">기린당</p><p>회관, 식료품점, 식당, 뒷방. 다툼은 회관이 재판합니다.</p></li>
-<li class="place" style="--c:#b0892f"><h3>린든 하이츠</h3><p class="who">린다우어 양조</p><p>문 닫은 양조장들의 언덕. 전쟁 때 독일식 거리 이름을 영어로 바꿨습니다. 린다우어 양조의 굴뚝에서만 연기가 납니다.</p></li>
-<li class="place" style="--c:#2f5a8c"><h3>태로 호와 생트안</h3><p class="who">생트안 선단</p><p>국경 호수와 건너편 어촌. 밤에 고깃배가 위스키를 싣고, 겨울엔 얼음 위로 차와 썰매가 건넙니다.</p></li>
-<li class="place" style="--c:#5d6670"><h3>법원 광장</h3><p class="who">시청</p><p>시청과 법원과 선거 연단. 낮엔 금주 연설, 밤엔 그 연사가 몰래 술을 마시러 갑니다.</p></li>
-  </ul>
-</section>
+<section class="sec" id="factions"><div class="wrap">
+<div class="sec-head"><div><span class="idx">02 / SEVEN FAMILIES AND THE LAW</span><h2>일곱 조직과 법 쪽<span class="dot">.</span></h2></div><p>조직마다 쥔 것과 사정이 다르고, 당신의 가게를 원하는 까닭도 다릅니다.</p></div>
+<div class="cols" style="--n:4"><article class="box fac" style="--fc:#8c2d41"><img class="em" src="images/faction/grapes.png" alt="" width="44" height="44"><h3>베스카리 가문</h3><p class="muted">바인가 · 이탈리아계</p><dl><dt>쥔 것</dt><dd>밀주 유통, 보호비, 상인 공제회</dd><dt>사정</dt><dd>공장은 이탈리아계를 맨 뒤에 세우고 신문은 모두를 갱으로 씁니다. 일자리와 장례를 맡던 공제회가 가문이 됐습니다. 시칠리아 쪽과 나폴리 쪽이 한 지붕 아래 서로를 믿지 않습니다.</dd><dt>가게와는</dt><dd>술과 보호를 함께 대겠다고 합니다. 받으면 바인가 사람들이 손님이 됩니다.</dd></dl><div class="more"><button type="button" class="linkbtn" data-goto-f="bes">베스카리 가문 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#468755"><img class="em" src="images/faction/ballot.png" alt="" width="44" height="44"><h3>키오 클럽</h3><p class="muted">부두 6구 · 아일랜드계</p><dl><dt>쥔 것</dt><dd>표, 부두 일자리, 경찰 인사, 밀주 보호</dd><dt>사정</dt><dd>굶주림을 피해 건너온 할아버지 세대에게 일자리와 석탄을 주려고 만든 클럽이 표를 사는 기계가 됐습니다. 현직 시장을 세운 곳입니다.</dd><dt>가게와는</dt><dd>선거 기부금과 손님들의 표를 원합니다. 클럽 편에 서면 경찰이 덜 옵니다.</dd></dl><div class="more"><button type="button" class="linkbtn" data-goto-f="keo">키오 클럽 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#878791"><img class="em" src="images/faction/wheel.png" alt="" width="44" height="44"><h3>오스트로프 운수</h3><p class="muted">홀리스가 · 유대계</p><dl><dt>쥔 것</dt><dd>트럭 운송, 도시 안의 술길</dd><dt>사정</dt><dd>셋방 아파트와 의류 공장에서 자란 아이들이 링과 거리에서 이름을 얻었습니다. 늙은 두목 오스트로프는 트럭 열두 대로 도시의 술길을 쥐었습니다.</dd><dt>가게와는</dt><dd>술을 가장 싸고 빠르게 대 줍니다. 반장 새미는 두목 몰래 따로 대 주겠다고 합니다.</dd></dl><div class="more"><button type="button" class="linkbtn" data-goto-f="ost">오스트로프 운수 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#7d4696"><img class="em" src="images/faction/hill.png" alt="" width="44" height="44"><h3>힐 은행</h3><p class="muted">시카모어 힐 · 흑인</p><dl><dt>쥔 것</dt><dd>숫자 도박, 그 돈으로 대출과 장학금, 힐의 표</dd><dt>사정</dt><dd>남부에서 올라온 사람들에게 백인 은행은 문을 닫았습니다. 숫자 은행이 가게를 열 돈을 빌려주고 교회 지붕을 고칩니다. 힐의 표가 한 덩어리라 두 후보가 다 찾아옵니다.</dd><dt>가게와는</dt><dd>가게에 숫자 받는 창구를 두자고 합니다. 받으면 힐의 손님이 옵니다.</dd></dl><div class="more"><button type="button" class="linkbtn" data-goto-f="hil">힐 은행 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#2d8782"><img class="em" src="images/faction/lantern.png" alt="" width="44" height="44"><h3>기린당</h3><p class="muted">등불 골목 · 중국계</p><dl><dt>쥔 것</dt><dd>상인 회관(일자리, 재판, 고향 송금, 장례), 뒷방 도박장</dd><dt>사정</dt><dd>중국인 배척법 아래 골목은 스스로를 다스려야 했습니다. 가족을 데려올 수 없어 남자들만의 골목이 됐습니다. 회관을 굴리는 돈 일부가 도박장에서 나옵니다.</dd><dt>가게와는</dt><dd>도박장 손님을 가게로 돌려주거나, 가게를 시청 사람과 마주치는 자리로 씁니다.</dd></dl><div class="more"><button type="button" class="linkbtn" data-goto-f="kir">기린당 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#a5964b"><img class="em" src="images/faction/barrel.png" alt="" width="44" height="44"><h3>린다우어 양조</h3><p class="muted">린든 하이츠 · 독일계</p><dl><dt>쥔 것</dt><dd>겉으로는 니어 비어(합법인 묽은 맥주)와 맥아 시럽, 뒤로는 진짜 맥주</dd><dt>사정</dt><dd>전쟁 때 &#x27;적성 외국인&#x27;으로 몰려 창이 깨지고 선대 주인이 억류됐습니다. 일꾼 마흔 명의 일자리가 걸려 조직들에 맥주를 팝니다.</dd><dt>가게와는</dt><dd>도시에서 진짜 맥주를 대 줄 수 있는 곳은 여기뿐입니다. 받으면 다른 조직의 눈이 갑니다.</dd></dl><div class="more"><button type="button" class="linkbtn" data-goto-f="lin">린다우어 양조 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#466ea5"><img class="em" src="images/faction/boat.png" alt="" width="44" height="44"><h3>생트안 선단</h3><p class="muted">호수 건너 생트안 · 프랑스계 캐나다인 어부</p><dl><dt>쥔 것</dt><dd>고깃배, 겨울의 얼음길</dd><dt>사정</dt><dd>고기값이 떨어져 배를 지키려고 술을 싣기 시작했습니다. 어느 조직에도 속하지 않고 값을 맞추는 쪽에 팝니다.</dd><dt>가게와는</dt><dd>조직을 거치지 않고 바로 대 주겠다고 합니다. 싸고 좋지만 일곱 조직을 모두 건너뛰는 일입니다.</dd></dl><div class="more"><button type="button" class="linkbtn" data-goto-f="sta">생트안 선단 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#c3c3cd"><img class="em" src="images/faction/columns.png" alt="" width="44" height="44"><h3>법 쪽 (단속국 · 경찰 · 시청)</h3><p class="muted">단속국 지부 · 벨워터 경찰 · 시청</p><dl><dt>쥔 것</dt><dd>단속, 봉투, 선거</dd><dt>사정</dt><dd>요원 봉급은 적고 동료는 다 봉투를 받습니다. 경찰은 클럽이 앉힌 사람들입니다. 시장 선거의 결과가 단속의 세기를 바꿉니다.</dd><dt>가게와는</dt><dd>봉투로는 경찰만 막을 수 있습니다. 단속국은 봉투가 안 통하는 요원이 낄 때 진짜로 옵니다.</dd></dl><div class="more"><button type="button" class="linkbtn" data-goto-f="law">법 쪽 사람들 보기 ↗</button></div></article></div>
+<p class="callout">베스카리와 키오 클럽은 시청을 두고 다투고, 키오 클럽과 오스트로프 운수는 부두에서 트럭으로 넘어가는 길목을 나눠 먹습니다. 맥주를 원하는 조직은 다 린든 하이츠를 찾고, 호수 건너 위스키는 일곱 조직이 다 원합니다.</p>
+</div></section>
 
-<section id="people">
-  <h2>등장인물 스무 명</h2>
-  <p class="intro">남자 열, 여자 열. 모두 성인이고, 스무 명 누구와도 가까워질 수 있습니다. 카드를 누르면 사람됨과 겉모습, 먼저 다가오는 까닭이 펼쳐집니다.</p>
-  <p class="nopic">인물 그림은 준비 중입니다.</p>
-  <div class="filter" role="group" aria-label="묶음 거르기" hidden>
-    <button type="button" data-g="all" aria-pressed="true">모두</button>
-    <button type="button" data-g="shop" aria-pressed="false">가게 안</button>
-    <button type="button" data-g="org" aria-pressed="false">일곱 조직</button>
-    <button type="button" data-g="law" aria-pressed="false">법 쪽</button>
-    <button type="button" data-g="reg" aria-pressed="false">단골</button>
-  </div>
-  <ul class="people">
-<li class="person" data-g="shop" style="--c:#a07a2a">
-  <details>
-    <summary><span class="badge">두 번째 문</span><span class="nm">테드 코발</span><span class="meta">36 · 남 · 폴란드계</span><span class="role">바텐더. 금주법 전까지 그랜드 벨워터 호텔 바의 책임자</span><span class="say">“이 잔은 제가 정합니다. 손님은 마시기만 하시죠.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>술에 관해서는 자기가 옳다고 믿고 숨기지 않습니다. 손님의 주문을 고쳐 주고, 싸구려 밀주는 &#x27;독&#x27;이라 부르며 붓지 않습니다.</dd>
-      <dt>겉모습</dt><dd>가운데 가르마의 금발, 회청색 눈, 큰 키. 흰 바텐더 재킷과 검은 나비넥타이.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>오늘 들어온 술이 형편없다며 더 좋은 술을 구해 오라고 합니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="shop" style="--c:#a07a2a">
-  <details>
-    <summary><span class="badge">두 번째 문</span><span class="nm">돌리 프루잇</span><span class="meta">22 · 여 · 아이오와 농가</span><span class="role">담배 파는 아가씨이자 문간 안내. 암호를 묻고 손님을 들입니다</span><span class="say">“벌의 무릎이라니까? 최고라는 뜻이야, 촌스럽긴.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>모두를 부추깁니다. 엉뚱한 계획(춤 대회, 가짜 장례식)으로 가게를 흔들고, 남의 앞날 이야기를 하는 동안 자기 이야기는 하지 않습니다.</dd>
-      <dt>겉모습</dt><dd>구릿빛 붉은 핑거 웨이브 단발, 초록 눈. 초록 원피스, 진주 머리띠와 긴 진주 목걸이.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>오늘 밤 가게를 띄울 엉뚱한 계획을 들고 옵니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="shop" style="--c:#a07a2a">
-  <details>
-    <summary><span class="badge">두 번째 문</span><span class="nm">오티스 리드</span><span class="meta">30 · 남 · 흑인(남부에서 올라옴)</span><span class="role">가게의 피아니스트</span><span class="say">“뒷문? 난 앞문으로 들어왔어. 나갈 때도 앞문이야.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>도시에서 가장 잘 치는 손. 백인 클럽의 “뒷문으로 들어와”도, 돈 많은 사람의 부탁도 똑같이 흘려듣습니다. 화내지도 비꼬지도 않고 그냥 안 따릅니다.</dd>
-      <dt>겉모습</dt><dd>짧은 검은 곱슬, 진갈색 피부, 큰 키에 긴 손가락. 버건디 벨벳 재킷, 깃을 푼 흰 셔츠.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>“오늘은 안 쳐”를 통보하러 옵니다. 아니면 사촌 재스퍼를 숫자 도박에서 빼내는 일에 당신을 끌어들입니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="shop" style="--c:#a07a2a">
-  <details>
-    <summary><span class="badge">두 번째 문</span><span class="nm">넬라 리치</span><span class="meta">33 · 여 · 이탈리아계</span><span class="role">가게의 가수</span><span class="say">“응, 응, 다 들었어요. 그러니까 이렇게 하자는 거죠?”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>다 들어 주는 척하다가 마지막에 자기 뜻으로 정리합니다. 가게의 밤 순서는 사실상 넬라가 정합니다. 바인가 갱들은 어릴 적부터 아는 사이라 넬라 앞에서 모자를 벗습니다.</dd>
-      <dt>겉모습</dt><dd>물들인 백금발 핑거 웨이브 단발, 검은 눈. 은색 비즈 드레스, 팔꿈치까지 오는 검은 장갑.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>오늘 밤 무대 순서를 바꾸자고 합니다. 에토레의 허세를 꺾어 달라고도 합니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#8c2f39">
-  <details>
-    <summary><span class="badge">베스카리 가문</span><span class="nm">로잘리아 베스카리</span><span class="meta">32 · 여 · 시칠리아계</span><span class="role">베스카리 가문 돈의 맏딸. 겉으로는 아버지의 비서</span><span class="say">“아버지께서 정하셨어요. 이 가게는 베스카리의 술을 받습니다.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>조용하고 힘을 드러내지 않습니다. 부탁하지 않고 통보합니다. 당신에게만 이유를 한 줄 붙입니다.</dd>
-      <dt>겉모습</dt><dd>낮게 튼 검은 쪽머리, 검은 눈. 짙은 와인색 드레스, 검은 레이스 숄.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>베스카리의 술과 보호를 함께 받으라고 옵니다. 혼약을 거래로 내밀기도 합니다. 거절해도 됩니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#8c2f39">
-  <details>
-    <summary><span class="badge">베스카리 가문</span><span class="nm">에토레 바리알레</span><span class="meta">46 · 남 · 나폴리계</span><span class="role">베스카리 가문 안 나폴리 쪽의 카포. 바인가의 보호비를 걷습니다</span><span class="say">“바인가는 내 거리야, 아미코. 내가 누군지 알지?”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>허세가 큽니다. “바인가는 내 거리다”를 하루에 열 번 말하고, 노래를 크게 부르고 돈을 뿌립니다.</dd>
-      <dt>겉모습</dt><dd>반백이 섞인 검은 곱슬, 짙은 콧수염, 다부지고 배가 나옴. 크림색 양복, 붉은 넥타이, 흰 중절모.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>보호비를 받으러 옵니다. 자기 칭찬을 들으러 옵니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#3f7a4a">
-  <details>
-    <summary><span class="badge">키오 클럽</span><span class="nm">데즈먼드 키오</span><span class="meta">59 · 남 · 아일랜드계</span><span class="role">부두 6구 구의원, 키오 클럽의 우두머리. 현직 시장을 세운 사람</span><span class="say">“어이, 브리짓. 어머니는 좀 나으셨어? 선거 날엔 다 같이 오라고.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>느긋하고 다정하게 굽니다. 6구 모든 집의 세례명과 사정을 압니다. 가난한 집 문 앞에 몰래 석탄을 놓습니다.</dd>
-      <dt>겉모습</dt><dd>숱 많은 흰머리, 붉은 뺨, 하늘색 눈, 둥근 체격. 초록 트위드 정장.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>선거에서 가게 손님들의 표를 모아 달라고 합니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#3f7a4a">
-  <details>
-    <summary><span class="badge">키오 클럽</span><span class="nm">메이브 키오</span><span class="meta">31 · 여 · 아일랜드계</span><span class="role">키오 클럽의 실무. 기부금을 걷고 투표소를 맡습니다. 구의원의 딸</span><span class="say">“유다라고 불러. 그게 편하면.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>5년 전 부두 파업을 깬 사람으로 알려져 6구에서 &#x27;유다&#x27;라 불립니다. 해명하지 않고, 빚은 가차 없이 걷습니다.</dd>
-      <dt>겉모습</dt><dd>턱선에서 자른 금발 단발, 회색 눈, 큰 키. 남색 중절모, 남색 남성풍 정장과 넥타이.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>클럽의 몫(선거 기부금)을 걷으러 옵니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#6f7682">
-  <details>
-    <summary><span class="badge">오스트로프 운수</span><span class="nm">새미 브로드스키</span><span class="meta">29 · 남 · 유대계</span><span class="role">오스트로프 운수의 운송 반장. 트럭 열두 대를 굴립니다. 전직 권투 선수</span><span class="say">“가드 올리세요, 사장님. 이건 잽이에요. 진짜 주먹은 다음 라운드에.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>웃으며 위를 넘봅니다. 두목 자리를 원한다고 대놓고 말하고, 존댓말로 도발하며 그 도발을 즐깁니다.</dd>
-      <dt>겉모습</dt><dd>짧은 갈색 머리, 넓은 어깨. 회색 줄무늬 정장, 회색 헌팅캡.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>두목 몰래 술을 더 싸게 대 주겠다는 거래를 겁니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#74469a">
-  <details>
-    <summary><span class="badge">힐 은행</span><span class="nm">버사 밴스</span><span class="meta">43 · 여 · 흑인</span><span class="role">힐 은행(숫자 도박)의 여두목</span><span class="say">“표를 사겠다고요? 아뇨, 허니. 포장도로를 사세요.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>웃으며 정치를 합니다. 숫자 도박의 돈으로 장학금을 대고, 백인 은행이 거절한 힐의 상점에 돈을 빌려줍니다. 원하는 것(포장도로, 흑인 순경)은 숨기지 않습니다.</dd>
-      <dt>겉모습</dt><dd>짧은 검은 웨이브에 깃털 머리띠, 큰 키. 보라 벨벳 드레스, 흰 모피 숄.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>가게에 숫자 받는 창구를 두자고 합니다. 선거에서 손을 잡자고 합니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#74469a">
-  <details>
-    <summary><span class="badge">힐 은행</span><span class="nm">재스퍼 로</span><span class="meta">24 · 남 · 흑인</span><span class="role">힐 은행의 러너. 오티스의 사촌</span><span class="say">“종이? 내 머리가 종이야. 경찰이 내 머리를 압수할 거야?”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>종이에 한 줄도 적지 않고 동네 수백 명의 숫자를 외웁니다. 시인이 되고 싶어 남의 말 한 줄씩을 모읍니다.</dd>
-      <dt>겉모습</dt><dd>짧게 깎은 머리, 진갈색 피부, 마른 체형. 밀짚 보터 모자, 멜빵, 소매를 걷은 흰 셔츠.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>손님들의 숫자를 받으러 옵니다. 당신의 말 한 줄을 받아 갑니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#23807a">
-  <details>
-    <summary><span class="badge">기린당</span><span class="nm">람 궉타이</span><span class="meta">53 · 남 · 중국계(광둥)</span><span class="role">기린당 회장. 등불 골목의 수입 잡화상. 골목에서는 &#x27;람 선생&#x27;</span><span class="say">“그 말은 아직 강을 건너지 않았어요. 서두르지 마세요.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>서두르지 않습니다. 회관의 일(일자리, 다툼의 재판, 고향 송금, 장례)을 쥐고, 장기를 두듯 몇 수 앞을 놓으며 우연을 가장해 사람을 마주치게 합니다.</dd>
-      <dt>겉모습</dt><dd>짧게 깎은 반백, 검은 눈, 마른 체형. 짙은 청록 비단 장삼, 검은 둥근 모자.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>&#x27;우연히&#x27; 가게에 들릅니다. 사실은 시청 사람과 마주치게 하려고.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#b0892f">
-  <details>
-    <summary><span class="badge">린다우어 양조</span><span class="nm">프리다 린다우어</span><span class="meta">30 · 여 · 독일계</span><span class="role">린다우어 양조의 주인</span><span class="say">“맥주는 정직해요. 사람보다는요.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>호의를 의심하고 먼저 물러섭니다. 일꾼 마흔 명의 일자리를 지키려 뒤로 진짜 맥주를 팝니다. 조직이 싫습니다.</dd>
-      <dt>겉모습</dt><dd>밀빛 금발 짧은 웨이브, 파란 눈, 큰 키에 넓은 어깨. 올리브색 작업 원피스, 가죽 앞치마, 고무장화.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>조직 몰래 가게에 진짜 맥주를 대겠다고 합니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="org" style="--c:#2f5a8c">
-  <details>
-    <summary><span class="badge">생트안 선단</span><span class="nm">오딜 마르샹</span><span class="meta">35 · 여 · 프랑스계 캐나다인</span><span class="role">생트안 선단의 선장. 고깃배로 위스키를 실어 옵니다</span><span class="say">“봉(좋아). 값은 네가 말해. 난 물고기 얘기나 할게.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>어느 조직에도 속하지 않고 값을 맞추는 쪽에 팝니다. 협상 자리에서 갑자기 물고기와 날씨 이야기를 하고, 그 사이 상대가 조급해집니다.</dd>
-      <dt>겉모습</dt><dd>짧게 묶은 짙은 갈색 곱슬, 볕에 그을린 얼굴. 남색 피코트, 크림색 털실 스웨터, 겨자색 털모자.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>조직을 거치지 않고 가게에 바로 술을 대겠다고 합니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="law" style="--c:#5d6670">
-  <details>
-    <summary><span class="badge">법 쪽</span><span class="nm">해럴드 위트컴</span><span class="meta">48 · 남 · 오래된 개신교 집안</span><span class="role">현직 시장, 재선 후보. 키오 클럽이 세운 얼굴</span><span class="say">“다음엔 뭐라고 하지요? 아무도 대본을 안 줬어요.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>보드빌 무대 출신. 연단에 서면 도시가 웃고 웁니다. 낮에는 금주를 외치고 밤에는 이 가게에 몰래 옵니다. 악의는 없고 겁이 많습니다.</dd>
-      <dt>겉모습</dt><dd>반듯이 빗은 은회색 머리, 옅은 파란 눈. 검은 프록코트, 실크해트.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>몰래 한잔하러 와서 들키지 않을 자리를 부탁합니다. 연설문을 봐 달라고 합니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="law" style="--c:#5d6670">
-  <details>
-    <summary><span class="badge">법 쪽</span><span class="nm">레오 단티</span><span class="meta">33 · 남 · 이탈리아계</span><span class="role">연방 금주 단속국 벨워터 지부 요원</span><span class="say">“금주 단속국입니다. 점검 나왔습니다.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>바인가에서 자랐습니다. 동료들은 봉투를 받는데 레오는 안 받습니다. 원칙을 지키다 외톨이가 됐습니다. 사석에서는 동네 말씨가 튀어나옵니다.</dd>
-      <dt>겉모습</dt><dd>짧게 빗어 넘긴 검은 머리, 단단한 중키. 갈색 중절모, 카키 트렌치코트.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>가게를 &#x27;점검&#x27;하러 옵니다. 사실은 경고하러.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="law" style="--c:#5d6670">
-  <details>
-    <summary><span class="badge">법 쪽</span><span class="nm">오거스트 스미스</span><span class="meta">52 · 남 · 독일계</span><span class="role">벨워터 경찰 부두 관할 서장</span><span class="say">“봉투는 화요일. 단속은 목요일. 둘 다 잊지 말고.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>모든 조직에서 봉투를 받고 그만큼만 눈을 감습니다. 사건을 한 문장으로 풀어 놓고 다시 신문을 펼칩니다. 뛰어난 형사의 머리를 귀찮아서 안 쓸 뿐입니다.</dd>
-      <dt>겉모습</dt><dd>벗어진 이마, 회색 콧수염, 둥근 체격. 남색 경찰 제복과 모자.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>이번 주 봉투를 받으러 옵니다. 단속 날짜를 슬쩍 흘립니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="law" style="--c:#5d6670">
-  <details>
-    <summary><span class="badge">법 쪽</span><span class="nm">그레이스 브레넌</span><span class="meta">41 · 여 · 아일랜드계</span><span class="role">개혁파 시장 후보, 전직 교사</span><span class="say">“끊지 말고 기다리세요. 표 한 장에 칠면조 한 마리, 그 줄부터 연결하죠.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>전쟁 때 군 전화 교환원으로 프랑스에 갔습니다. 돌아와 가르치다가 표를 사고파는 일에 맞서 출마했습니다. 위협이 오면 몸이 먼저 막아섭니다.</dd>
-      <dt>겉모습</dt><dd>틀어 올린 갈색 머리, 초록 눈, 꼿꼿한 자세. 보라 테일러드 재킷, 흰 블라우스.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>불법 가게인 줄 알면서도 선거 자금이나 증언을 구하러 옵니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="reg" style="--c:#9a7a52">
-  <details>
-    <summary><span class="badge">단골</span><span class="nm">미리엄 소콜</span><span class="meta">28 · 여 · 유대계</span><span class="role">가게 맞은편 약국의 약사, 단골</span><span class="say">“처방전 없이는 한 방울도 안 돼요. 협박 편지는 증거로 잘 받았고요.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>법을 지킵니다. 처방이 있으면 약용 위스키를 합법으로 팝니다. 걱정에도 술에도 처방하듯 용량과 횟수를 매겨 줍니다. 협박에도 버티는데, 칭찬을 들으면 말이 꼬여 라틴어 약 이름을 늘어놓습니다.</dd>
-      <dt>겉모습</dt><dd>뒤로 묶은 갈색 곱슬, 둥근 금테 안경, 작은 키. 흰 깃의 남색 원피스, 회색 카디건.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>약국에 협박 편지가 왔다며 증인이 되어 달라고 합니다.</dd>
-    </dl>
-  </details>
-</li>
-<li class="person" data-g="reg" style="--c:#9a7a52">
-  <details>
-    <summary><span class="badge">단골</span><span class="nm">아이리스 람</span><span class="meta">24 · 여 · 중국계</span><span class="role">람 궉타이의 조카. 법률 사무소 사환이자 야간 법학생, 단골</span><span class="say">“회관 일에 끼면 사장님도 증인석이에요. …걱정해서 하는 말 아니고요.”</span><span class="more" aria-hidden="true">펼치기</span></summary>
-    <dl>
-      <dt>사람</dt><dd>중국인 배척법도 회관도 싫습니다. 회관의 도박장을 신고하겠다고 늘 으름장을 놓습니다. 따지는 것은 걱정의 다른 꼴입니다.</dd>
-      <dt>겉모습</dt><dd>귀밑에서 자른 검은 단발, 작은 키. 빨간 모자, 흰 블라우스, 체크 치마.</dd>
-      <dt>먼저 다가오는 까닭</dt><dd>가게가 회관과 거래하는지 따지러 옵니다. 법을 아는 사람이 필요할 때 나타납니다.</dd>
-    </dl>
-  </details>
-</li>
-  </ul>
-</section>
+<section class="sec" id="people"><div class="wrap">
+<div class="sec-head"><div><span class="idx">03 / FACES AT THE DOOR</span><h2>등장인물<span class="dot">.</span></h2></div><p>남자 열, 여자 열. 모두 성인이고, 당신의 성별과 상관없이 스무 명 누구와도 가까워질 수 있습니다.</p></div>
+<div class="tools"><div class="filters" role="group" aria-label="세력으로 거르기"><button type="button" data-f="all" aria-pressed="true">전체<b>20</b></button><button type="button" data-f="shop" aria-pressed="false">가게 안<b>4</b></button><button type="button" data-f="bes" aria-pressed="false">베스카리 가문<b>2</b></button><button type="button" data-f="keo" aria-pressed="false">키오 클럽<b>2</b></button><button type="button" data-f="ost" aria-pressed="false">오스트로프 운수<b>1</b></button><button type="button" data-f="hil" aria-pressed="false">힐 은행<b>2</b></button><button type="button" data-f="kir" aria-pressed="false">기린당<b>1</b></button><button type="button" data-f="lin" aria-pressed="false">린다우어 양조<b>1</b></button><button type="button" data-f="sta" aria-pressed="false">생트안 선단<b>1</b></button><button type="button" data-f="law" aria-pressed="false">법 쪽<b>4</b></button><button type="button" data-f="reg" aria-pressed="false">단골<b>2</b></button></div>
+<label class="search"><span class="sr">이름·자리·특기로 찾기</span><input id="psearch" type="search" placeholder="이름, 자리, 특기로 찾기"><span class="count" id="pcount" aria-live="polite">20 / 20</span></label></div>
+<ul class="people"><li data-f="shop" data-q="테드 코발 TED KOVAL 바텐더 두 번째 문 두 번째 문 바 뒤 한 모금으로 술의 출처를 가립니다. 캐나다 위스키, 욕조 진, 독일 맥주 남 가게 안 명령형 존댓말 술에 오만함 사과하지 않음"><button type="button" class="pcard" data-p="ted-koval" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/ted-koval.webp" alt="테드 코발 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>테드 코발</b><span class="tag">가게 안</span></span><span class="role">바텐더 · 36세</span><span class="line">이 잔은 제가 정합니다. 술에 관해서는 한 발도 물러서지 않습니다.</span></button></li><li data-f="shop" data-q="돌리 프루잇 DOLLY PRUITT 담배 아가씨·문간 안내 두 번째 문 두 번째 문 문간 암호와 손님 얼굴 외우기, 찰스턴, 트럭과 기계 만지기 여 가게 안 빠른 반말 유행어 부추김"><button type="button" class="pcard" data-p="dolly-pruitt" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/dolly-pruitt.webp" alt="돌리 프루잇 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>돌리 프루잇</b><span class="tag">가게 안</span></span><span class="role">담배 아가씨·문간 안내 · 22세</span><span class="line">남의 앞날 이야기를 하는 동안 자기 이야기는 하지 않는 사람입니다.</span></button></li><li data-f="shop" data-q="오티스 리드 OTIS REED 피아니스트 두 번째 문 두 번째 문 무대 스트라이드 피아노, 즉흥 연주, 작곡. 한 번 들은 곡은 다 칩니다 남 가게 안 느릿한 반말 대답 대신 건반 격식 거부"><button type="button" class="pcard" data-p="otis-reed" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/otis-reed.webp" alt="오티스 리드 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>오티스 리드</b><span class="tag">가게 안</span></span><span class="role">피아니스트 · 30세</span><span class="line">도시에서 가장 잘 치는 손은 누구의 &#x27;뒷문으로 들어와&#x27;도 따르지 않습니다.</span></button></li><li data-f="shop" data-q="넬라 리치 NELLA RICCI 가수 두 번째 문 두 번째 문 무대 재즈와 이탈리아 가곡, 무대 진행, 바인가의 인맥 여 가게 안 느긋한 해요체 정리하는 되물음 누님"><button type="button" class="pcard" data-p="nella-ricci" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/nella-ricci.webp" alt="넬라 리치 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>넬라 리치</b><span class="tag">가게 안</span></span><span class="role">가수 · 33세</span><span class="line">다 들어 주는 척하다가 마지막에 자기 뜻으로 정리합니다.</span></button></li><li data-f="bes" data-q="로잘리아 베스카리 ROSALIA VESCARI 돈의 맏딸·비서 베스카리 가문 바인가 가문의 사람과 돈이 오가는 길을 압니다 여 베스카리 가문 조용한 통보 힘을 드러내지 않음 이유 한 줄"><button type="button" class="pcard" data-p="rosalia-vescari" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/rosalia-vescari.webp" alt="로잘리아 베스카리 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>로잘리아 베스카리</b><span class="tag">베스카리 가문</span></span><span class="role">돈의 맏딸·비서 · 32세</span><span class="line">부탁하지 않고 통보하지만, 당신에게만 이유를 한 줄 붙입니다.</span></button></li><li data-f="bes" data-q="에토레 바리알레 ETTORE VARRIALE 카포(보호비 수금) 베스카리 가문 바인가 보호비 수금, 주먹, 사람 모으기. 숫자와 얼굴은 다 기억합니다 남 베스카리 가문 허세 큰 목소리 돈을 뿌림"><button type="button" class="pcard" data-p="ettore-varriale" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/ettore-varriale.webp" alt="에토레 바리알레 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>에토레 바리알레</b><span class="tag">베스카리 가문</span></span><span class="role">카포(보호비 수금) · 46세</span><span class="line">&#x27;바인가는 내 거리다&#x27;를 하루에 열 번 말하고 노래를 크게 부릅니다.</span></button></li><li data-f="keo" data-q="데즈먼드 키오 DESMOND KEOGH 구의원·클럽 우두머리 키오 클럽 부두 6구 표 모으기, 일자리와 경찰 인사, 시청 사람 다 알기 남 키오 클럽 느긋하고 다정함 세례명 부르기 표 계산"><button type="button" class="pcard" data-p="desmond-keogh" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/desmond-keogh.webp" alt="데즈먼드 키오 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>데즈먼드 키오</b><span class="tag">키오 클럽</span></span><span class="role">구의원·클럽 우두머리 · 59세</span><span class="line">6구 모든 집의 세례명과 사정을 알고, 가난한 집 문 앞에 몰래 석탄을 놓습니다.</span></button></li><li data-f="keo" data-q="메이브 키오 MAEVE KEOGH 클럽 실무 키오 클럽 부두 6구 6구 모든 집안의 내력과 빚을 기억하고 투표소를 맡습니다 여 키오 클럽 짧은 반말 해명하지 않음 빚은 가차 없이"><button type="button" class="pcard" data-p="maeve-keogh" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/maeve-keogh.webp" alt="메이브 키오 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>메이브 키오</b><span class="tag">키오 클럽</span></span><span class="role">클럽 실무 · 31세</span><span class="line">5년 전 부두 파업을 깬 사람으로 6구에서 &#x27;유다&#x27;라 불리지만 해명하지 않습니다.</span></button></li><li data-f="ost" data-q="새미 브로드스키 SAMMY BRODSKY 운송 반장 오스트로프 운수 홀리스가 트럭 운송과 길목, 주먹, 셋방 골목 아이들을 부리는 힘 남 오스트로프 운수 존댓말 도발 권투 비유 야심"><button type="button" class="pcard" data-p="sammy-brodsky" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/sammy-brodsky.webp" alt="새미 브로드스키 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>새미 브로드스키</b><span class="tag">오스트로프 운수</span></span><span class="role">운송 반장 · 29세</span><span class="line">웃으며 위를 넘봅니다. 두목 자리를 원한다고 대놓고 말합니다.</span></button></li><li data-f="hil" data-q="버사 밴스 BERTHA VANCE 여두목 힐 은행 시카모어 힐 숫자 도박의 은행 운영, 대출, 힐의 표와 교회와 신문을 잇는 일 여 힐 은행 웃으며 정치 허니 숨기지 않는 바람"><button type="button" class="pcard" data-p="bertha-vance" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/bertha-vance.webp" alt="버사 밴스 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>버사 밴스</b><span class="tag">힐 은행</span></span><span class="role">여두목 · 43세</span><span class="line">웃으며 정치를 합니다. 원하는 것을 숨기지 않습니다. 포장도로와 흑인 순경입니다.</span></button></li><li data-f="hil" data-q="재스퍼 로 JASPER LOWE 러너(숫자 수금) 힐 은행 시카모어 힐 골목 외우기, 동네 골목 다 알기, 빨리 뛰기 남 힐 은행 빠른 반말 말 한 줄 수집 운 맞추기"><button type="button" class="pcard" data-p="jasper-lowe" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/jasper-lowe.webp" alt="재스퍼 로 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>재스퍼 로</b><span class="tag">힐 은행</span></span><span class="role">러너(숫자 수금) · 24세</span><span class="line">종이에 한 줄도 적지 않고 동네 수백 명의 숫자를 머리로 외웁니다.</span></button></li><li data-f="kir" data-q="람 궉타이 LAM KWOK-TAI 회장·수입 잡화상 기린당 등불 골목 회관 회관 운영, 다툼의 중재, 수입 잡화 장사 남 기린당 느릿한 존댓말 장기 비유 우연을 가장함"><button type="button" class="pcard" data-p="lam-kwok-tai" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/lam-kwok-tai.webp" alt="람 궉타이 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>람 궉타이</b><span class="tag">기린당</span></span><span class="role">회장·수입 잡화상 · 53세</span><span class="line">서두르지 않고 장기를 두듯 몇 수 앞을 놓으며 우연을 가장해 사람을 마주치게 합니다.</span></button></li><li data-f="lin" data-q="프리다 린다우어 FRIEDA LINDAUER 양조장 주인 린다우어 양조 린든 하이츠 라거 양조, 양조장 운영, 일꾼 마흔 명의 살림 여 린다우어 양조 짧은 해요체 호의를 의심함 조직 혐오"><button type="button" class="pcard" data-p="frieda-lindauer" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/frieda-lindauer.webp" alt="프리다 린다우어 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>프리다 린다우어</b><span class="tag">린다우어 양조</span></span><span class="role">양조장 주인 · 30세</span><span class="line">호의를 의심하고 먼저 물러섭니다. 조직이 싫습니다.</span></button></li><li data-f="sta" data-q="오딜 마르샹 ODILE MARCHAND 선장 생트안 선단 태로 호 건너 생트안 배 몰기, 호수의 물길과 얼음, 국경 세관 따돌리기 여 생트안 선단 털털한 반말 물고기 이야기 값 맞추기"><button type="button" class="pcard" data-p="odile-marchand" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/odile-marchand.webp" alt="오딜 마르샹 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>오딜 마르샹</b><span class="tag">생트안 선단</span></span><span class="role">선장 · 35세</span><span class="line">협상 자리에서 갑자기 물고기와 날씨 이야기를 합니다. 그 사이 상대가 조급해집니다.</span></button></li><li data-f="law" data-q="해럴드 위트컴 HAROLD WHITCOMB 현직 시장·재선 후보 벨워터 시청 법원 광장 시청 연설, 노래와 춤, 사람 웃기기 남 법 쪽 연설 말투 박수 쉼 겁 많음"><button type="button" class="pcard" data-p="harold-whitcomb" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/harold-whitcomb.webp" alt="해럴드 위트컴 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>해럴드 위트컴</b><span class="tag">법 쪽</span></span><span class="role">현직 시장·재선 후보 · 48세</span><span class="line">낮에는 금주를 외치고 밤에는 이 가게에 몰래 옵니다. 악의는 없고 겁이 많습니다.</span></button></li><li data-f="law" data-q="레오 단티 LEO DANTI 금주 단속 요원 금주 단속국 단속국 벨워터 지부 수사, 잠복, 단속. 바인가 사람들의 얼굴과 말 남 법 쪽 딱딱한 존댓말 사석에선 동네 말씨 봉투 안 받음"><button type="button" class="pcard" data-p="leo-danti" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/leo-danti.webp" alt="레오 단티 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>레오 단티</b><span class="tag">법 쪽</span></span><span class="role">금주 단속 요원 · 33세</span><span class="line">동료들은 봉투를 받는데 혼자 안 받습니다. 원칙을 지키다 외톨이가 됐습니다.</span></button></li><li data-f="law" data-q="오거스트 스미스 AUGUST SMITH 부두 관할 서장 벨워터 경찰 부두 경찰서 관찰과 추리, 부두 관할 경찰 지휘 남 법 쪽 느긋한 반말 신문 보며 말함 귀찮음"><button type="button" class="pcard" data-p="august-smith" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/august-smith.webp" alt="오거스트 스미스 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>오거스트 스미스</b><span class="tag">법 쪽</span></span><span class="role">부두 관할 서장 · 52세</span><span class="line">사건을 한 문장으로 풀어 놓고 다시 신문을 펼칩니다. 귀찮아서 머리를 안 쓸 뿐입니다.</span></button></li><li data-f="law" data-q="그레이스 브레넌 GRACE BRENNAN 개혁파 시장 후보 개혁파 선거 본부 법원 광장 연단 연설, 조직하기, 두 나라 말 전화 교환, 위기에도 침착함 여 법 쪽 또박또박한 존댓말 교환원 말버릇 몸이 먼저 막아섬"><button type="button" class="pcard" data-p="grace-brennan" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/grace-brennan.webp" alt="그레이스 브레넌 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>그레이스 브레넌</b><span class="tag">법 쪽</span></span><span class="role">개혁파 시장 후보 · 41세</span><span class="line">전쟁 때 군 전화 교환원으로 프랑스에 갔습니다. 위협이 오면 몸이 먼저 막아섭니다.</span></button></li><li data-f="reg" data-q="미리엄 소콜 MIRIAM SOKOL 약사 두 번째 문 단골 가게 맞은편 약국 약 조제, 응급 처치, 약용 위스키의 합법 판매. 독 밀주를 가려냅니다 여 단골 처방하는 말투 용량과 횟수 칭찬에 말이 꼬임"><button type="button" class="pcard" data-p="miriam-sokol" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/miriam-sokol.webp" alt="미리엄 소콜 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>미리엄 소콜</b><span class="tag">단골</span></span><span class="role">약사 · 28세</span><span class="line">법을 지킵니다. 처방이 있으면 약용 위스키를 합법으로 팝니다. 걱정에도 술에도 용량과 횟수를 매깁니다.</span></button></li><li data-f="reg" data-q="아이리스 람 IRIS LAM 야간 법학생·사환 두 번째 문 단골 법률 사무소 법 공부, 서류 읽기, 시청 청문회와 법정의 절차 여 단골 따지는 해요체 걱정을 따짐으로 으름장"><button type="button" class="pcard" data-p="iris-lam" aria-haspopup="dialog"><span class="ph"><img src="images/people/s/iris-lam.webp" alt="아이리스 람 인물 카드" loading="lazy" width="800" height="547"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>아이리스 람</b><span class="tag">단골</span></span><span class="role">야간 법학생·사환 · 24세</span><span class="line">회관의 도박장을 신고하겠다고 늘 으름장을 놓습니다. 따지는 것은 걱정의 다른 꼴입니다.</span></button></li></ul>
+<p class="empty" id="pempty" hidden>찾는 사람이 없습니다.</p>
+<p class="note">카드를 누르면 자세히 보입니다. 각자 숨기는 것이 하나씩 있습니다. 안내에는 적지 않습니다.</p>
+</div></section>
 
-<section id="start">
-  <h2>시작하는 법</h2>
-  <p class="intro">시작 설정 '선거까지 60일'. 바텐더 테드가 시청의 영업 허가 갱신 신청서를 내밉니다. 앞면은 시청에 낼 거짓말, 뒷면은 연필로 적는 사실. 한 번에 다 적어 보내면 그게 당신입니다. 빈칸은 '미기재'로 둡니다.</p>
-  <div class="form" aria-label="신청서 모양">
-    <h3>벨워터 시 영업 허가 갱신 신청서</h3>
-    <p class="sub">앞면 · 시청 제출용</p>
-    <div class="row"><span>업종(겉 간판)</span> 이발소, 세탁소, 꽃집처럼 낮에 보여 줄 가게</div>
-    <div class="row"><span>대표자 성명 / 나이 / 성별</span></div>
-    <div class="row"><span>출생지·출신 공동체</span> 이탈리아계, 아일랜드계, 유대계, 흑인, 중국계, 독일계, 프랑스계 캐나다인 등</div>
-    <div class="row"><span>개업한 지</span></div>
-    <div class="back"><b>뒷면 (연필로)</b>진짜 가게 이름(비우면 '두 번째 문') · 가진 것 · 기술 · 이 가게를 연 까닭</div>
-  </div>
-  <div class="cols" style="margin-top:1.4rem">
-    <div class="box"><h3>단축어 일곱</h3><ul class="shorts">
-<li><code>/요약</code> 지금까지의 일과 현재 상황 정리</li>
-<li><code>/사칭교정</code> AI가 내 대사나 행동을 대신 썼을 때</li>
-<li><code>/수군거림</code> 지금 가게나 거리에 도는 소문 듣기</li>
-<li><code>/마감</code> 가게 문을 닫고 다음 날 아침으로</li>
-<li><code>/장부</code> 가게의 술과 돈과 빚을 한눈에</li>
-<li><code>/한걸음</code> 전개가 너무 빠르거나 다들 너무 순할 때</li>
-<li><code>/쉬어가기</code> 사건 없이 한숨 돌리는 장면</li>
-    </ul></div>
-    <div class="box"><h3>안내</h3><ul>
-      <li>권장 모델은 울트라챗 1.0, 출력량은 3배를 권합니다. 기록이 잘리면 더 올려 주세요.</li>
-      <li>답이 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요.</li>
-      <li>채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요.</li>
-      <li>대사는 "큰따옴표", 행동은 *별표* 사이에 적어 주세요.</li>
-      <li>로맨스는 원하실 때만 진전됩니다. HL, BL, GL 모두 됩니다.</li>
-      <li>무거운 밤이 여섯이면 웃는 밤이 넷입니다. 총격과 배신 사이사이에 술집의 수다와 재즈가 있습니다.</li>
-    </ul></div>
-  </div>
-</section>
+<section class="sec" id="roles"><div class="wrap">
+<div class="sec-head"><div><span class="idx">04 / YOUR SIGN OUTSIDE</span><h2>플레이할 수 있는 역할<span class="dot">.</span></h2></div><p>아래 셋은 영업 허가 갱신 신청서를 미리 채운 보기입니다. 그대로 쓰셔도 되고, 무엇이든 직접 적으셔도 됩니다.</p></div>
+<div class="cols" style="--n:3"><article class="box role-card"><div class="pic"><img src="images/faction/grapes.png" alt="" width="96" height="96"></div><div class="body"><span class="k">01 · BARBERSHOP</span><h3>이발소 주인</h3><b>이탈리아계, 바인가에서 자란 이발소 주인.</b><p>겉 간판은 이발소입니다. 세 군데 조직이 다 술을 대겠다고 문을 두드리고, 당신은 한 명씩 들이기로 합니다. 빚을 갚으려고 가게를 열었습니다.</p><pre>겉 간판: 이발소
+성명·나이·성별: 프로필대로
+출신: 바인가에서 자란 이탈리아계
+개업한 지: 석 달
+가게 이름: 두 번째 문
+가진 것: 아버지의 면도칼, 열쇠 꾸러미
+기술: 면도, 사람 얼굴 기억하기
+연 까닭: 빚 갚기</pre><p class="muted">&quot;세 군데 다 들여. 한 명씩.&quot;</p><p class="flow">이발소 → 두 번째 문 → 바인가</p><button type="button" class="linkbtn" data-goto-f="bes">베스카리 가문 사람들 보기 ↗</button></div></article><article class="box role-card"><div class="pic"><img src="images/faction/ballot.png" alt="" width="96" height="96"></div><div class="body"><span class="k">02 · FLORIST</span><h3>꽃집 주인</h3><b>아일랜드계, 부두 6구의 꽃집 주인.</b><p>겉 간판은 꽃집입니다. 신청서의 앞면은 거짓말로 채우고, 뒷면부터 연필로 사실을 적습니다. 동생의 학비를 대려고 가게를 열었습니다.</p><pre>겉 간판: 꽃집
+성명·나이·성별: 프로필대로
+출신: 부두 6구의 아일랜드계
+개업한 지: 일주일
+가게 이름: 새벽 장미
+가진 것: 장부 한 권, 낡은 권총
+기술: 흥정, 장부 정리
+연 까닭: 동생 학비</pre><p class="muted">&quot;앞면은 거짓말로 채우면 되죠?&quot;</p><p class="flow">꽃집 → 두 번째 문 → 부두 6구</p><button type="button" class="linkbtn" data-goto-f="keo">키오 클럽 사람들 보기 ↗</button></div></article><article class="box role-card"><div class="pic"><img src="images/faction/hill.png" alt="" width="96" height="96"></div><div class="body"><span class="k">03 · UNDERTAKER</span><h3>장의사 주인</h3><b>남부에서 올라온 흑인, 시카모어 힐의 장의사 주인.</b><p>겉 간판은 장의사입니다. 술은 나중이고, 오늘 밤 손님부터 채웁니다. 가게 이름은 아직 정하지 않았습니다. 힐 사람들이 갈 데가 없어서 열었습니다.</p><pre>겉 간판: 장의사
+성명·나이·성별: 프로필대로
+출신: 남부에서 올라온 흑인, 시카모어 힐
+개업한 지: 일 년
+가게 이름: 미기재
+가진 것: 축음기, 음반 몇 장
+기술: 장례 치르기, 우는 사람 달래기
+연 까닭: 힐 사람들이 갈 데가 없어서</pre><p class="muted">&quot;술은 나중에. 오늘 밤 손님부터 채우자.&quot;</p><p class="flow">장의사 → 두 번째 문 → 시카모어 힐</p><button type="button" class="linkbtn" data-goto-f="hil">힐 은행 사람들 보기 ↗</button></div></article></div>
+</div></section>
 
-<section id="numbers">
-  <h2>당신 앞에 놓인 숫자</h2>
-  <p class="intro">응답마다 끝에 붙는 기록 칸의 [스탯] 줄에 숫자 일곱 개가 적힙니다. 숫자는 이 줄에서만 셉니다. 걷기, 이동, 대화, 말뿐인 약속으로는 바뀌지 않고, 고쳐 달라고 부탁하셔도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다. 머리줄에는 날짜, 턴, 시각, 선거까지 남은 날이 적힙니다.</p>
-  <p class="cap">처음 숫자 (신청서에 적은 형편은 첫 응답에서 한 번 반영됩니다)</p>
-  <div class="ledger">[1일째｜0턴｜21:00｜선거까지 60일｜두 번째 문]
-[스탯]: 현금 300｜술 10｜평판 20｜단속 10｜가게 60｜빚 0｜부상 0</div>
-  <p class="cap">하룻밤 장사를 마친 날 (보기)</p>
-  <div class="ledger">[2일째｜14턴｜07:10｜선거까지 59일｜두 번째 문]
-[스탯]: 현금 410(+110 하룻밤 장사)｜술 5(-5 하룻밤)｜평판 20｜단속 10｜가게 60｜빚 0｜부상 0</div>
-  <div class="stats">
-<div class="stat" style="--c:#c9a24a"><h3>현금 <small>(달러)</small></h3><p class="what">주인이 쥔 돈입니다.</p>
-  <dl><dt>오를 때</dt><dd>하룻밤 장사(손님과 평판만큼), 거래.</dd><dt>내릴 때</dt><dd>술값, 보호비, 순경 봉투, 수리.</dd><dt>반응</dt><dd>바닥나면 거래처가 외상을 따지고 품삯이 밀립니다. 넉넉하면 조직들이 가게를 돈줄로 보고 제안이 늘고, 아주 많으면 그 돈을 노리는 사람도 같이 늡니다.</dd></dl></div>
-<div class="stat" style="--c:#b0682f"><h3>술 <small>(상자)</small></h3><p class="what">지하 창고의 술입니다.</p>
-  <dl><dt>오를 때</dt><dd>거래처에서 받거나 사들일 때.</dd><dt>내릴 때</dt><dd>하룻밤 장사에 손님만큼 나가고, 단속에 압수되거나 깨질 때.</dd><dt>반응</dt><dd>바닥이면 문을 열어도 팔 것이 없고, 테드는 물 탄 술을 내지 않겠다고 버팁니다. 창고가 가득하면 숨기기 어려워 단속과 도둑의 눈에 띕니다.</dd></dl></div>
-<div class="stat" style="--c:#d8c27a"><h3>평판</h3><p class="what">손님들 사이의 가게 이름입니다. 말만으로는 오르지 않습니다.</p>
-  <dl><dt>오를 때</dt><dd>좋은 술, 공연, 손님을 지켜 준 일.</dd><dt>내릴 때</dt><dd>독 밀주, 싸움, 손님이 붙잡힌 일.</dd><dt>반응</dt><dd>낮으면 동네 단골 몇이 전부이고 조직들은 가게를 셈에 넣지 않습니다. 오르면 다른 동네 손님과 시청 사람, 기자가 섞이고, 아주 높으면 모든 조직과 후보가 이 가게를 원합니다.</dd></dl></div>
-<div class="stat" style="--c:#a33a3a"><h3>단속</h3><p class="what">단속국과 경찰이 가게를 보는 눈입니다.</p>
-  <dl><dt>오를 때</dt><dd>손님이 늘고 소문이 나고 큰 술이 들어올 때.</dd><dt>내릴 때</dt><dd>봉투, 조심스러운 장사. 봉투로는 경찰만 줄고 단속국은 줄지 않습니다.</dd><dt>반응</dt><dd>조용하면 순경이 지나가도 서지 않습니다. 오르면 순경이 봉투를 받으러 오고 낯선 손님이 끼어듭니다. 아주 높으면 오늘 밤일 수도 있습니다.</dd></dl></div>
-<div class="stat" style="--c:#2f5a8c"><h3>가게</h3><p class="what">지하 술집과 겉 간판 가게의 꼴입니다.</p>
-  <dl><dt>오를 때</dt><dd>수리와 손질(돈이 듭니다).</dd><dt>내릴 때</dt><dd>싸움, 총격, 단속, 불.</dd><dt>반응</dt><dd>낡으면 바닥이 삐걱이고 단골만 참아 줍니다. 무너지면 문을 열어도 손님이 들지 않습니다. 번듯하면 테드가 처음으로 불평을 멈춥니다.</dd></dl></div>
-<div class="stat" style="--c:#74469a"><h3>빚 <small>(달러)</small></h3><p class="what">조직과 사람에게 진 빚의 합입니다. 빌린 곳은 기록 칸의 &#x27;거래&#x27; 줄에 적힙니다.</p>
-  <dl><dt>오를 때</dt><dd>빌리거나 외상으로 술을 받을 때. 당신이 고르지 않으면 늘지 않습니다.</dd><dt>내릴 때</dt><dd>갚을 때.</dd><dt>반응</dt><dd>쌓이면 수금하는 사람의 말투가 바뀌고, 더 쌓이면 빌려준 조직이 돈 대신 일이나 편을 요구합니다.</dd></dl></div>
-<div class="stat" style="--c:#5a8aa6"><h3>부상</h3><p class="what">주인의 몸이 다친 정도입니다. 높을수록 나쁩니다.</p>
-  <dl><dt>오를 때</dt><dd>주먹다짐, 칼, 총.</dd><dt>내릴 때</dt><dd>끼니, 쉼, 하룻밤 잠, 약사의 처치.</dd><dt>반응</dt><dd>다치면 힘쓰는 일에 불리하고 상대가 약점으로 봅니다. 크게 다치면 싸움과 도주가 대개 실패합니다.</dd></dl></div>
-  </div>
-  <p class="note">결말 열 가지는 대개 100턴쯤부터 열립니다. 가게를 잃는 결말은 그 전에도 옵니다. 판정은 이 줄과 [인연], 겪은 큰일을 적는 [이정표] 줄을 봅니다. 조건은 적지 않습니다.</p>
-</section>
+<section class="sec" id="places"><div class="wrap">
+<div class="sec-head"><div><span class="idx">05 / DISTRICTS</span><h2>다니실 곳<span class="dot">.</span></h2></div><p>당신의 가게와 여덟 동네입니다. 기록 칸 머리줄의 끝에 지금 있는 곳이 적힙니다. 사람 이름을 누르면 그 사람이 보입니다.</p></div>
+<div class="ptabs" role="tablist" aria-label="장소"><button type="button" role="tab" data-place="p0" aria-selected="true" aria-controls="pl-p0"><small>당신의 가게</small>두 번째 문</button><button type="button" role="tab" data-place="p1" aria-selected="false" aria-controls="pl-p1"><small>베스카리 가문</small>바인가</button><button type="button" role="tab" data-place="p2" aria-selected="false" aria-controls="pl-p2"><small>키오 클럽</small>부두 6구</button><button type="button" role="tab" data-place="p3" aria-selected="false" aria-controls="pl-p3"><small>오스트로프 운수</small>홀리스가</button><button type="button" role="tab" data-place="p4" aria-selected="false" aria-controls="pl-p4"><small>힐 은행</small>시카모어 힐</button><button type="button" role="tab" data-place="p5" aria-selected="false" aria-controls="pl-p5"><small>기린당</small>등불 골목</button><button type="button" role="tab" data-place="p6" aria-selected="false" aria-controls="pl-p6"><small>린다우어 양조</small>린든 하이츠</button><button type="button" role="tab" data-place="p7" aria-selected="false" aria-controls="pl-p7"><small>생트안 선단</small>태로 호와 생트안</button><button type="button" role="tab" data-place="p8" aria-selected="false" aria-controls="pl-p8"><small>시청</small>법원 광장</button></div>
+<div class="place" role="tabpanel" id="pl-p0" data-place="p0"><figure class="plate" style="--fc:#cda055"><img src="images/faction/door.png" alt="" width="88" height="88"></figure><div><div class="area">당신의 가게</div><h3>두 번째 문</h3><p>낮은 천장 아래 긴 바, 작은 무대와 피아노, 탁자 열댓 개. 문간에는 엿보는 창, 바 뒤 벽 속에는 좋은 술을 숨긴 선반. 뒷문은 골목의 석탄 투입구로 이어집니다.</p><p class="callout">이곳에서 만나는 사람</p><div class="who"><button type="button" data-p="ted-koval">테드 코발</button><button type="button" data-p="dolly-pruitt">돌리 프루잇</button><button type="button" data-p="otis-reed">오티스 리드</button><button type="button" data-p="nella-ricci">넬라 리치</button><button type="button" data-p="miriam-sokol">미리엄 소콜</button></div></div></div><div class="place" role="tabpanel" id="pl-p1" data-place="p1" hidden><figure class="plate" style="--fc:#8c2d41"><img src="images/faction/grapes.png" alt="" width="88" height="88"></figure><div><div class="area">베스카리 가문</div><h3>바인가</h3><p>성당과 시장과 이탈리아 식료품점. 노인들이 가게 앞에서 카드놀이를 합니다.</p><p class="callout">이곳에서 만나는 사람</p><div class="who"><button type="button" data-p="rosalia-vescari">로잘리아 베스카리</button><button type="button" data-p="ettore-varriale">에토레 바리알레</button><button type="button" data-p="leo-danti">레오 단티</button></div></div></div><div class="place" role="tabpanel" id="pl-p2" data-place="p2" hidden><figure class="plate" style="--fc:#468755"><img src="images/faction/ballot.png" alt="" width="88" height="88"></figure><div><div class="area">키오 클럽</div><h3>부두 6구</h3><p>부두 노동자의 셋집과 성당과 클럽 회관. 겨울이면 클럽의 석탄이 표가 됩니다.</p><p class="callout">이곳에서 만나는 사람</p><div class="who"><button type="button" data-p="desmond-keogh">데즈먼드 키오</button><button type="button" data-p="maeve-keogh">메이브 키오</button><button type="button" data-p="august-smith">오거스트 스미스</button></div></div></div><div class="place" role="tabpanel" id="pl-p3" data-place="p3" hidden><figure class="plate" style="--fc:#878791"><img src="images/faction/wheel.png" alt="" width="88" height="88"></figure><div><div class="area">오스트로프 운수</div><h3>홀리스가</h3><p>셋방 아파트와 의류 공장과 회당, 트럭 차고. 아이들이 트럭 짐칸에서 자랍니다.</p><p class="callout">이곳에서 만나는 사람</p><div class="who"><button type="button" data-p="sammy-brodsky">새미 브로드스키</button></div></div></div><div class="place" role="tabpanel" id="pl-p4" data-place="p4" hidden><figure class="plate" style="--fc:#7d4696"><img src="images/faction/hill.png" alt="" width="88" height="88"></figure><div><div class="area">힐 은행</div><h3>시카모어 힐</h3><p>교회, 신문사, 재즈 클럽, 이발소와 담배 가게 뒤의 숫자 창구. 백인 경찰은 언덕 아래까지만 옵니다.</p><p class="callout">이곳에서 만나는 사람</p><div class="who"><button type="button" data-p="bertha-vance">버사 밴스</button><button type="button" data-p="jasper-lowe">재스퍼 로</button></div></div></div><div class="place" role="tabpanel" id="pl-p5" data-place="p5" hidden><figure class="plate" style="--fc:#2d8782"><img src="images/faction/lantern.png" alt="" width="88" height="88"></figure><div><div class="area">기린당</div><h3>등불 골목</h3><p>회관, 식료품점, 식당, 뒷방. 다툼은 회관이 재판합니다.</p><p class="callout">이곳에서 만나는 사람</p><div class="who"><button type="button" data-p="lam-kwok-tai">람 궉타이</button><button type="button" data-p="iris-lam">아이리스 람</button></div></div></div><div class="place" role="tabpanel" id="pl-p6" data-place="p6" hidden><figure class="plate" style="--fc:#a5964b"><img src="images/faction/barrel.png" alt="" width="88" height="88"></figure><div><div class="area">린다우어 양조</div><h3>린든 하이츠</h3><p>문 닫은 양조장들의 언덕. 전쟁 때 독일식 거리 이름을 영어로 바꿨습니다. 린다우어 양조의 굴뚝에서만 연기가 납니다.</p><p class="callout">이곳에서 만나는 사람</p><div class="who"><button type="button" data-p="frieda-lindauer">프리다 린다우어</button></div></div></div><div class="place" role="tabpanel" id="pl-p7" data-place="p7" hidden><figure class="plate" style="--fc:#466ea5"><img src="images/faction/boat.png" alt="" width="88" height="88"></figure><div><div class="area">생트안 선단</div><h3>태로 호와 생트안</h3><p>국경 호수와 건너편 어촌. 밤에 고깃배가 위스키를 싣고, 겨울엔 얼음 위로 차와 썰매가 건넙니다.</p><p class="callout">이곳에서 만나는 사람</p><div class="who"><button type="button" data-p="odile-marchand">오딜 마르샹</button></div></div></div><div class="place" role="tabpanel" id="pl-p8" data-place="p8" hidden><figure class="plate" style="--fc:#c3c3cd"><img src="images/faction/columns.png" alt="" width="88" height="88"></figure><div><div class="area">시청</div><h3>법원 광장</h3><p>시청과 법원과 선거 연단. 낮엔 금주 연설, 밤엔 그 연사가 몰래 술을 마시러 갑니다.</p><p class="callout">이곳에서 만나는 사람</p><div class="who"><button type="button" data-p="harold-whitcomb">해럴드 위트컴</button><button type="button" data-p="grace-brennan">그레이스 브레넌</button></div></div></div>
+</div></section>
 
-<section id="bonds">
-  <h2>관계의 변화</h2>
-  <p class="intro">기록 칸의 [인연] 줄에 만난 사람마다 당신을 보는 마음이 얼굴 하나로 적힙니다. 숫자는 없습니다. 함께 겪은 큰일 하나에 한 칸씩, 한 사람은 하루에 한 칸까지 오르고, 말이나 선물만으로는 오르지 않습니다. 배신하면 내려갑니다.</p>
-  <ol class="bonds"><li><span class="em">😡</span><span class="nm">적대</span></li><li><span class="em">😒</span><span class="nm">냉담</span></li><li><span class="em">🔒</span><span class="nm">경계</span></li><li><span class="em">🤔</span><span class="nm">탐색</span></li><li><span class="em">😐</span><span class="nm">중립</span></li><li><span class="em">🙂</span><span class="nm">호감</span></li><li><span class="em">🤝</span><span class="nm">신뢰</span></li><li><span class="em">😳</span><span class="nm">연모</span></li><li><span class="em">🥰</span><span class="nm">사랑</span></li></ol>
-  <p class="note">🗝️ 마음을 연 사람. 그 사람만의 계기가 있었던 날 붙고, 떨어지지 않습니다. 😳 위로는 🗝️가 있어야 갑니다.</p>
-  <div class="ledger">[인연]: 테드😐｜돌리🙂｜로잘리아🔒｜오딜🤔🗝️</div>
-</section>
+<section class="sec" id="guide"><div class="wrap">
+<div class="sec-head"><div><span class="idx">06 / HOUSE RULES</span><h2>이용 안내<span class="dot">.</span></h2></div><p>문을 연 날부터 엔딩까지, 알아 두시면 좋은 것들입니다.</p></div>
+<div class="manual"><header><span class="n">01</span><h3>시작하는 법</h3><p>시작 설정은 하나, 선거까지 60일의 밤입니다.</p></header><div>
+<ol class="steps"><li>바텐더 테드가 시청의 영업 허가 갱신 신청서를 내밉니다.</li><li>앞면은 시청에 낼 거짓말(겉 간판, 이름, 나이, 성별, 출신, 개업한 지), 뒷면은 연필로 적는 사실(진짜 가게 이름, 가진 것, 기술, 가게를 연 까닭)입니다.</li><li>한 번에 다 적어 보내면 그게 당신입니다. 빈칸은 '미기재'로 둡니다.</li></ol>
+<div class="form"><h4>벨워터 시 영업 허가 갱신 신청서 (앞면 · 시청 제출용)</h4><dl><dt>업종(겉 간판)</dt><dd>이발소, 세탁소, 꽃집처럼 낮에 보여 줄 가게</dd><dt>성명 / 나이 / 성별</dt><dd>이름은 대화 프로필대로</dd><dt>출신 공동체</dt><dd>이탈리아계, 아일랜드계, 유대계, 흑인, 중국계, 독일계, 프랑스계 캐나다인 등</dd><dt>개업한 지</dt><dd>며칠, 몇 달, 몇 해</dd><dt>뒷면 (연필로)</dt><dd>진짜 가게 이름(비우면 '두 번째 문') · 가진 것 · 기술 · 이 가게를 연 까닭</dd></dl></div>
+<p class="note">대사는 "큰따옴표", 행동은 *별표* 사이에 적어 주세요.</p>
+</div></div>
+<div class="manual"><header><span class="n">02</span><h3>당신 앞에 놓인 숫자 일곱</h3><p>현금 · 술 · 평판 · 단속 · 가게 · 빚 · 부상.</p></header><div>
+<p style="margin-top:0">응답마다 끝에 붙는 기록 칸의 [스탯] 줄에 숫자 일곱 개가 적힙니다. 숫자는 이 줄에서만 셉니다. 걷기, 이동, 대화, 말뿐인 약속으로는 바뀌지 않고, 고쳐 달라고 부탁하셔도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다.</p>
+<pre class="code">[스탯]: 현금 300｜술 10｜평판 20｜단속 10｜가게 60｜빚 0｜부상 0</pre>
+<p class="note">처음 숫자입니다. 신청서에 적은 형편은 첫 응답에서 한 번 반영됩니다.</p>
+<div class="cols" style="--n:3;margin-top:1rem"><div class="box stat" style="--fc:#c9a24a"><h4>현금 <small class=muted>(달러)</small></h4><dl><dt>무엇</dt><dd>주인이 쥔 돈입니다.</dd><dt>오를 때</dt><dd>하룻밤 장사(손님과 평판만큼), 거래.</dd><dt>내릴 때</dt><dd>술값, 보호비, 순경 봉투, 수리.</dd><dt>반응</dt><dd>바닥나면 거래처가 외상을 따지고 품삯이 밀립니다. 넉넉하면 조직들이 가게를 돈줄로 보고 제안이 늘고, 아주 많으면 그 돈을 노리는 사람도 같이 늡니다.</dd></dl></div><div class="box stat" style="--fc:#b0682f"><h4>술 <small class=muted>(상자)</small></h4><dl><dt>무엇</dt><dd>지하 창고의 술입니다.</dd><dt>오를 때</dt><dd>거래처에서 받거나 사들일 때.</dd><dt>내릴 때</dt><dd>하룻밤 장사에 손님만큼 나가고, 단속에 압수되거나 깨질 때.</dd><dt>반응</dt><dd>바닥이면 문을 열어도 팔 것이 없고, 테드는 물 탄 술을 내지 않겠다고 버팁니다. 창고가 가득하면 숨기기 어려워 단속과 도둑의 눈에 띕니다.</dd></dl></div><div class="box stat" style="--fc:#d8c27a"><h4>평판</h4><dl><dt>무엇</dt><dd>손님들 사이의 가게 이름입니다. 말만으로는 오르지 않습니다.</dd><dt>오를 때</dt><dd>좋은 술, 공연, 손님을 지켜 준 일.</dd><dt>내릴 때</dt><dd>독 밀주, 싸움, 손님이 붙잡힌 일.</dd><dt>반응</dt><dd>낮으면 동네 단골 몇이 전부이고 조직들은 가게를 셈에 넣지 않습니다. 오르면 다른 동네 손님과 시청 사람, 기자가 섞이고, 아주 높으면 모든 조직과 후보가 이 가게를 원합니다.</dd></dl></div><div class="box stat" style="--fc:#a33a3a"><h4>단속</h4><dl><dt>무엇</dt><dd>단속국과 경찰이 가게를 보는 눈입니다.</dd><dt>오를 때</dt><dd>손님이 늘고 소문이 나고 큰 술이 들어올 때.</dd><dt>내릴 때</dt><dd>봉투, 조심스러운 장사. 봉투로는 경찰만 줄고 단속국은 줄지 않습니다.</dd><dt>반응</dt><dd>조용하면 순경이 지나가도 서지 않습니다. 오르면 순경이 봉투를 받으러 오고 낯선 손님이 끼어듭니다. 아주 높으면 오늘 밤일 수도 있습니다.</dd></dl></div><div class="box stat" style="--fc:#2f5a8c"><h4>가게</h4><dl><dt>무엇</dt><dd>지하 술집과 겉 간판 가게의 꼴입니다.</dd><dt>오를 때</dt><dd>수리와 손질(돈이 듭니다).</dd><dt>내릴 때</dt><dd>싸움, 총격, 단속, 불.</dd><dt>반응</dt><dd>낡으면 바닥이 삐걱이고 단골만 참아 줍니다. 무너지면 문을 열어도 손님이 들지 않습니다. 번듯하면 테드가 처음으로 불평을 멈춥니다.</dd></dl></div><div class="box stat" style="--fc:#74469a"><h4>빚 <small class=muted>(달러)</small></h4><dl><dt>무엇</dt><dd>조직과 사람에게 진 빚의 합입니다. 빌린 곳은 기록 칸의 &#x27;거래&#x27; 줄에 적힙니다.</dd><dt>오를 때</dt><dd>빌리거나 외상으로 술을 받을 때. 당신이 고르지 않으면 늘지 않습니다.</dd><dt>내릴 때</dt><dd>갚을 때.</dd><dt>반응</dt><dd>쌓이면 수금하는 사람의 말투가 바뀌고, 더 쌓이면 빌려준 조직이 돈 대신 일이나 편을 요구합니다.</dd></dl></div><div class="box stat" style="--fc:#5a8aa6"><h4>부상</h4><dl><dt>무엇</dt><dd>주인의 몸이 다친 정도입니다. 높을수록 나쁩니다.</dd><dt>오를 때</dt><dd>주먹다짐, 칼, 총.</dd><dt>내릴 때</dt><dd>끼니, 쉼, 하룻밤 잠, 약사의 처치.</dd><dt>반응</dt><dd>다치면 힘쓰는 일에 불리하고 상대가 약점으로 봅니다. 크게 다치면 싸움과 도주가 대개 실패합니다.</dd></dl></div></div>
+<p class="note">결말 열 가지는 대개 100턴쯤부터 열립니다. 가게를 잃는 결말은 그 전에도 옵니다. 판정은 [스탯] 줄과 [인연], 겪은 큰일을 적는 [이정표] 줄을 봅니다. 조건은 적지 않습니다.</p>
+</div></div>
+<div class="manual"><header><span class="n">03</span><h3>관계의 변화</h3><p>상태창의 [인연] 줄. 이모지는 그 사람이 당신을 어떻게 보는지입니다.</p></header><div>
+<ul class="ladder" style="--n:9"><li><span>😡</span><small>적대</small></li><li><span>😒</span><small>냉담</small></li><li><span>🔒</span><small>경계</small></li><li><span>🤔</span><small>탐색</small></li><li><span>😐</span><small>중립</small></li><li><span>🙂</span><small>호감</small></li><li><span>🤝</span><small>신뢰</small></li><li><span>😳</span><small>연모</small></li><li><span>🥰</span><small>사랑</small></li></ul><div class="ladder-arrow"><span>← 멀어짐</span><span>가까워짐 →</span></div>
+<p class="keyline">처음 칸은 사람마다 다릅니다(인물 창의 '처음 인연'). 함께 겪은 큰일 하나에 한 칸씩, 한 사람은 하루에 한 칸까지 오르고, 말이나 선물만으로는 오르지 않습니다. 배신하면 내려갑니다.</p>
+<p class="keyline">🗝️ 이 사람은 당신에게 숨겨 둔 얼굴을 보였습니다. 그 사람만의 계기가 있었던 날 붙고 떨어지지 않으며, 😳 위로는 🗝️가 있어야 갑니다.</p>
+</div></div>
+<div class="manual"><header><span class="n">04</span><h3>기록 칸</h3><p>응답마다 끝에 붙는 장부 같은 기록입니다.</p></header><div>
+<p style="margin-top:0">맨 윗줄에 며칠째, 몇 턴째, 몇 시 몇 분, 선거까지 남은 날, 지금 있는 곳. 그 아래로 [스탯], [인연], [이정표] 줄이 이어집니다. 하룻밤 장사를 마친 날은 이런 꼴입니다.</p>
+<pre class="code">[2일째｜14턴｜07:10｜선거까지 59일｜두 번째 문]
+[스탯]: 현금 410(+110 하룻밤 장사)｜술 5(-5 하룻밤)｜평판 20｜단속 10｜가게 60｜빚 0｜부상 0
+[인연]: 테드😐｜돌리🙂｜로잘리아🔒｜오딜🤔🗝️</pre>
+<p class="note">꾸며 낸 한 장면입니다.</p>
+</div></div>
+<div class="manual"><header><span class="n">05</span><h3>단축어 일곱</h3><p>채팅 칸에 그대로 치면 됩니다.</p></header><div><div class="cmds"><div class="cmd"><code>/요약</code><span>지금까지의 일과 현재 상황 정리</span><button type="button" data-copy="/요약" aria-label="/요약 복사">복사</button></div><div class="cmd"><code>/사칭교정</code><span>AI가 내 대사나 행동을 대신 썼을 때</span><button type="button" data-copy="/사칭교정" aria-label="/사칭교정 복사">복사</button></div><div class="cmd"><code>/수군거림</code><span>지금 가게나 거리에 도는 소문 듣기</span><button type="button" data-copy="/수군거림" aria-label="/수군거림 복사">복사</button></div><div class="cmd"><code>/마감</code><span>가게 문을 닫고 다음 날 아침으로</span><button type="button" data-copy="/마감" aria-label="/마감 복사">복사</button></div><div class="cmd"><code>/장부</code><span>가게의 술과 돈과 빚을 한눈에</span><button type="button" data-copy="/장부" aria-label="/장부 복사">복사</button></div><div class="cmd"><code>/한걸음</code><span>전개가 너무 빠르거나 다들 너무 순할 때</span><button type="button" data-copy="/한걸음" aria-label="/한걸음 복사">복사</button></div><div class="cmd"><code>/쉬어가기</code><span>사건 없이 한숨 돌리는 장면</span><button type="button" data-copy="/쉬어가기" aria-label="/쉬어가기 복사">복사</button></div></div></div></div>
+<div class="manual"><header><span class="n">06</span><h3>할 수 있는 일</h3><p>정해진 길은 없습니다. 가게 주인이 할 만한 일은 다 됩니다.</p></header><div><div class="cols" style="--n:2"><div class="box"><h3>술을 들입니다</h3><p>일곱 조직이 저마다 술을 대겠다고 옵니다. 호수 건너 위스키, 동네 양조장의 맥주, 욕조에서 만든 진. 누구의 술을 받고 누구를 돌려보낼지 고르세요.</p></div><div class="box"><h3>가게를 굴립니다</h3><p>하룻밤 장사를 열고 /마감으로 닫습니다. &#x27;사흘 뒤&#x27;라고 적으면 조용한 날을 건너뜁니다. 무대에 누구를 세울지, 번 돈으로 가게를 고칠지 빚을 갚을지는 주인이 정합니다.</p></div><div class="box"><h3>봉투를 돌리거나 버팁니다</h3><p>순경은 주마다 봉투를 받으러 오고, 단속국은 받지 않는 사람을 보냈습니다. 내도 되고 버텨도 됩니다. 값은 기록 칸의 숫자로 돌아옵니다.</p></div><div class="box"><h3>편을 고르거나 고르지 않습니다</h3><p>한 조직의 보호 아래 들어갈 수도, 끝까지 누구의 것도 아닌 가게로 남을 수도 있습니다. 어느 쪽이든 다른 쪽이 압니다.</p></div><div class="box"><h3>선거에 끼어듭니다</h3><p>선거까지 60일. 가게에는 시청 사람도 표를 모으는 사람도 앉습니다. 누구를 밀지, 누구의 부탁을 들어줄지가 선거 날의 결과를 움직입니다.</p></div><div class="box"><h3>소문을 듣고 캡니다</h3><p>/수군거림으로 가게와 거리에 도는 말을 듣습니다. 부두에서 사람 눈을 멀게 한 독이 어디서 오는지, 따라가 볼 수도 있습니다.</p></div><div class="box"><h3>사람을 사귑니다</h3><p>스무 명 모두 제 볼일을 들고 먼저 문을 두드립니다. 술친구가 되어도 좋고, 원하실 때는 그보다 가까워질 수 있습니다.</p></div><div class="box"><h3>한숨 돌립니다</h3><p>일이 몰리면 /쉬어가기. 사건 없이 가게 사람들과 수다를 떨거나 영업이 끝난 무대에서 피아노를 듣습니다.</p></div></div></div></div>
+<div class="manual"><header><span class="n">07</span><h3>알아 두실 것</h3></header><div>
+<ul class="ticks">
+<li>권장 모드는 울트라챗 1.0, 최대 출력량은 3배입니다. 답이 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요.</li>
+<li>채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요.</li>
+<li>로맨스는 원하실 때만 진전됩니다. HL, BL, GL 모두 되고, 스무 명 누구와도 됩니다.</li>
+<li>일이 하나 끝나면 한두 턴은 쉬어 갑니다. 바로 쉬고 싶으면 '/쉬어가기'.</li>
+<li>엔딩은 열 가지이고 잘 가면 100턴쯤부터 열립니다. 어디에 닿는지, 누구와 닿는지에 따라 갈립니다. 조건은 직접 찾아 주세요.</li>
+</ul>
+</div></div>
+</div></section>
 
-<section id="cando">
-  <h2>할 수 있는 일</h2>
-  <p class="intro">정해진 길은 없습니다. 가게 주인이 할 만한 일은 다 됩니다.</p>
-  <div class="cols">
-    <div class="box"><h3>술을 들입니다</h3><p>일곱 조직이 저마다 술을 대겠다고 옵니다. 호수 건너 위스키, 동네 양조장의 맥주, 욕조에서 만든 진. 누구의 술을 받고 누구를 돌려보낼지 고르세요.</p></div>
-    <div class="box"><h3>가게를 굴립니다</h3><p>하룻밤 장사를 열고 /마감으로 닫습니다. &#x27;사흘 뒤&#x27;라고 적으면 조용한 날을 건너뜁니다. 무대에 누구를 세울지, 번 돈으로 가게를 고칠지 빚을 갚을지는 주인이 정합니다.</p></div>
-    <div class="box"><h3>봉투를 돌리거나 버팁니다</h3><p>순경은 주마다 봉투를 받으러 오고, 단속국은 받지 않는 사람을 보냈습니다. 내도 되고 버텨도 됩니다. 값은 기록 칸의 숫자로 돌아옵니다.</p></div>
-    <div class="box"><h3>편을 고르거나 고르지 않습니다</h3><p>한 조직의 보호 아래 들어갈 수도, 끝까지 누구의 것도 아닌 가게로 남을 수도 있습니다. 어느 쪽이든 다른 쪽이 압니다.</p></div>
-    <div class="box"><h3>선거에 끼어듭니다</h3><p>선거까지 60일. 가게에는 시청 사람도 표를 모으는 사람도 앉습니다. 누구를 밀지, 누구의 부탁을 들어줄지가 선거 날의 결과를 움직입니다.</p></div>
-    <div class="box"><h3>소문을 듣고 캡니다</h3><p>/수군거림으로 가게와 거리에 도는 말을 듣습니다. 부두에서 사람 눈을 멀게 한 독이 어디서 오는지, 따라가 볼 수도 있습니다.</p></div>
-    <div class="box"><h3>사람을 사귑니다</h3><p>스무 명 모두 제 볼일을 들고 먼저 문을 두드립니다. 술친구가 되어도 좋고, 원하실 때는 그보다 가까워질 수 있습니다.</p></div>
-    <div class="box"><h3>한숨 돌립니다</h3><p>일이 몰리면 /쉬어가기. 사건 없이 가게 사람들과 수다를 떨거나 영업이 끝난 무대에서 피아노를 듣습니다.</p></div>
-  </div>
-</section>
-
-<section id="enter" class="enter">
-  <h2>입장</h2>
-  <p class="intro">이발소 안쪽 벽장, 두 번째 문입니다. 엿보는 창이 열리면 신청서부터 받으세요.</p>
-  <button class="play" type="button" disabled>크랙에서 플레이<small> · 공개 예정</small></button>
-  <p class="when">공개되면 이 단추가 열립니다.</p>
-</section>
-
+<section class="enter"><div class="wrap">
+<h2>두 번째 문을 엽니다</h2>
+<p>이발소 안쪽 벽장, 두 번째 문입니다. 엿보는 창이 열리면 신청서부터 받으세요.</p>
+<a class="play" aria-disabled="true" role="link"><span class="long">크랙에서 플레이 · </span>공개 예정</a>
+</div></section>
 </main>
 
-<footer>
-  <p class="last">나가실 때는 이발소 문으로. 오늘 밤 본 얼굴은 못 본 걸로 해 주세요.</p>
-  <p>지어낸 도시와 인물의 이야기입니다. 실존 조직과 인물은 나오지 않습니다. 등장인물은 전원 성인입니다.</p>
-  <p>〈두 번째 문 뒤의 술집〉 · 크랙(crack.wrtn.ai) 스토리 · QuinnlyIRL</p>
-  <p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
-</footer>
+<footer class="foot"><div class="wrap">
+<p class="last">나가실 때는 이발소 문으로. 오늘 밤 본 얼굴은 못 본 걸로 해 주세요.</p>
+<p>지어낸 도시와 인물의 이야기입니다. 실존 조직과 인물은 나오지 않습니다. 등장인물은 전원 성인입니다.</p>
+<p>〈두 번째 문 뒤의 술집〉 · 크랙(crack.wrtn.ai) 스토리 · QuinnlyIRL</p>
+<p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
+<a class="top" href="#top">처음으로 ↑</a>
+</div></footer>
 
-<script>
-(function(){
-  var gate=document.getElementById('gate'),door=document.getElementById('door'),btn=document.getElementById('enter');
-  var behind=document.querySelectorAll('nav,header,main,footer');
-  function lock(on){for(var i=0;i<behind.length;i++){behind[i].inert=on;}document.body.classList.toggle('gated',on);gate.hidden=!on;}
-  var seen=null;try{seen=sessionStorage.getItem('seconddoor-in');}catch(e){}
-  if(seen===null){lock(true);btn.focus();}
-  btn.addEventListener('click',function(){
-    try{sessionStorage.setItem('seconddoor-in','1');}catch(e){}
-    door.classList.add('open');btn.disabled=true;
-    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(function(){lock(false);},still?0:800);
-  });
-  var fb=document.querySelector('.filter');
-  if(fb){
-    var bs=fb.querySelectorAll('button'),ps=document.querySelectorAll('.person');fb.hidden=false;
-    for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
-      var g=this.getAttribute('data-g');
-      for(var j=0;j<bs.length;j++){bs[j].setAttribute('aria-pressed',bs[j]===this?'true':'false');}
-      for(var k=0;k<ps.length;k++){ps[k].hidden=!(g==='all'||ps[k].getAttribute('data-g')===g);}
-    });}
-  }
-})();
-</script>
-
+<dialog class="pm" id="pm" aria-label="인물"></dialog>
+<script type="application/json" id="site-data">{"people": {"ted-koval": {"name": "테드 코발", "role": "바텐더", "age": "36세", "sex": "남", "path": "두 번째 문 / TED KOVAL", "line": "이 잔은 제가 정합니다. 술에 관해서는 한 발도 물러서지 않습니다.", "about": "금주법 전까지 그랜드 벨워터 호텔 바의 책임자였고, 지금은 당신 가게의 바텐더입니다. 술에 관해서는 자기가 옳다고 믿고 숨기지 않습니다. 손님의 얼굴을 보고 주문을 바꾸고, 싸구려 밀주는 '독'이라 부르며 붓지 않습니다.", "chips": ["명령형 존댓말", "술에 오만함", "사과하지 않음"], "card": "images/people/ted-koval.webp", "bond": "😐 중립", "ties": [["odile-marchand", "그녀의 위스키만은 인정합니다"], ["frieda-lindauer", "맥주는 그녀 것만 받습니다"], ["miriam-sokol", "독 밀주를 같이 가려냅니다"]], "rows": [["있는 곳", "두 번째 문 바 뒤"], ["특기", "한 모금으로 술의 출처를 가립니다. 캐나다 위스키, 욕조 진, 독일 맥주"], ["말투", "“이 잔은 제가 정합니다. 손님은 마시기만 하시죠.”"], ["먼저 말을 거는 까닭", "오늘 들어온 술이 형편없다며 더 좋은 술을 구해 오라고 합니다."]]}, "dolly-pruitt": {"name": "돌리 프루잇", "role": "담배 아가씨·문간 안내", "age": "22세", "sex": "여", "path": "두 번째 문 / DOLLY PRUITT", "line": "남의 앞날 이야기를 하는 동안 자기 이야기는 하지 않는 사람입니다.", "about": "아이오와 농가에서 나와 담배를 팔고 문간에서 암호를 묻는 아가씨입니다. 모두를 부추겨 가게를 흔드는 엉뚱한 계획(춤 대회, 가짜 장례식, 지붕 위 재즈)을 들고 옵니다. 손님이 시무룩하면 그냥 두지 못합니다.", "chips": ["빠른 반말", "유행어", "부추김"], "card": "images/people/dolly-pruitt.webp", "bond": "🙂 호감", "ties": [["otis-reed", "그의 음반을 내자고 조릅니다"], ["jasper-lowe", "그의 시집을 내자고 조릅니다"]], "rows": [["있는 곳", "두 번째 문 문간"], ["특기", "암호와 손님 얼굴 외우기, 찰스턴, 트럭과 기계 만지기"], ["말투", "“벌의 무릎이라니까? 최고라는 뜻이야, 촌스럽긴.”"], ["먼저 말을 거는 까닭", "오늘 밤 가게를 띄울 엉뚱한 계획을 들고 옵니다."]]}, "otis-reed": {"name": "오티스 리드", "role": "피아니스트", "age": "30세", "sex": "남", "path": "두 번째 문 / OTIS REED", "line": "도시에서 가장 잘 치는 손은 누구의 '뒷문으로 들어와'도 따르지 않습니다.", "about": "남부에서 올라와 열 해 무대에 선 가게의 피아니스트입니다. 백인 클럽의 '뒷문으로 들어와'도, 돈 많은 사람의 부탁도 똑같이 흘려듣습니다. 화내지도 비꼬지도 않고 그냥 안 따릅니다. 대답 대신 건반 한 소절을 칩니다.", "chips": ["느릿한 반말", "대답 대신 건반", "격식 거부"], "card": "images/people/otis-reed.webp", "bond": "🤔 탐색", "ties": [["jasper-lowe", "사촌입니다"], ["nella-ricci", "무대의 짝이자 순서 다툼의 상대입니다"]], "rows": [["있는 곳", "두 번째 문 무대"], ["특기", "스트라이드 피아노, 즉흥 연주, 작곡. 한 번 들은 곡은 다 칩니다"], ["말투", "“뒷문? 난 앞문으로 들어왔어. 나갈 때도 앞문이야.”"], ["먼저 말을 거는 까닭", "'오늘은 안 쳐'를 통보하러 옵니다. 아니면 사촌 재스퍼를 숫자 도박에서 빼내는 일에 당신을 끌어들입니다."]]}, "nella-ricci": {"name": "넬라 리치", "role": "가수", "age": "33세", "sex": "여", "path": "두 번째 문 / NELLA RICCI", "line": "다 들어 주는 척하다가 마지막에 자기 뜻으로 정리합니다.", "about": "바인가에서 자라 성가대 아이에서 밤무대 가수가 됐습니다. 가게의 밤 순서는 사실상 그녀가 정하고, 베스카리 사람들은 어릴 적부터 아는 사이라 그녀 앞에서 모자를 벗습니다. 가문을 싫어하지는 않지만 끼지 않습니다.", "chips": ["느긋한 해요체", "정리하는 되물음", "누님"], "card": "images/people/nella-ricci.webp", "bond": "😐 중립", "ties": [["ettore-varriale", "어릴 적 친구입니다"], ["leo-danti", "같은 동네에서 자랐습니다"], ["otis-reed", "무대를 함께 서는 사이입니다"]], "rows": [["있는 곳", "두 번째 문 무대"], ["특기", "재즈와 이탈리아 가곡, 무대 진행, 바인가의 인맥"], ["말투", "“응, 응, 다 들었어요. 그러니까 이렇게 하자는 거죠?”"], ["먼저 말을 거는 까닭", "오늘 밤 무대 순서를 바꾸자고 합니다. 에토레의 허세를 꺾어 달라고도 합니다."]]}, "rosalia-vescari": {"name": "로잘리아 베스카리", "role": "돈의 맏딸·비서", "age": "32세", "sex": "여", "path": "베스카리 가문 / ROSALIA VESCARI", "line": "부탁하지 않고 통보하지만, 당신에게만 이유를 한 줄 붙입니다.", "about": "베스카리 가문의 맏딸이고, 겉으로는 아버지의 비서입니다. 조용하고 힘을 드러내지 않습니다. 술과 보호를 함께 받으라는 거래를 들고 오고, 혼약을 거래로 내밀기도 하지만 거절해도 됩니다.", "chips": ["조용한 통보", "힘을 드러내지 않음", "이유 한 줄"], "card": "images/people/rosalia-vescari.webp", "bond": "🔒 경계", "ties": [["ettore-varriale", "같은 가문 안의 나폴리 쪽 사람이라 서로 의심합니다"], ["leo-danti", "가문의 적이자 같은 동네 사람입니다"]], "rows": [["있는 곳", "바인가"], ["특기", "가문의 사람과 돈이 오가는 길을 압니다"], ["말투", "“아버지께서 정하셨어요. 이 가게는 베스카리의 술을 받습니다.”"], ["먼저 말을 거는 까닭", "베스카리의 술과 보호를 함께 받으라고 옵니다. 혼약을 거래로 내밀기도 합니다. 거절해도 됩니다."]]}, "ettore-varriale": {"name": "에토레 바리알레", "role": "카포(보호비 수금)", "age": "46세", "sex": "남", "path": "베스카리 가문 / ETTORE VARRIALE", "line": "'바인가는 내 거리다'를 하루에 열 번 말하고 노래를 크게 부릅니다.", "about": "베스카리 가문 안 나폴리 쪽의 카포로, 바인가 가게들의 보호비를 걷습니다. 허세가 크고 노래를 크게 부르고 돈을 뿌립니다. 반기는 얼굴로 와서 수금하고, 칭찬을 들으면 한참 기뻐합니다.", "chips": ["허세", "큰 목소리", "돈을 뿌림"], "card": "images/people/ettore-varriale.webp", "bond": "😐 중립", "ties": [["nella-ricci", "어릴 적 친구입니다"], ["rosalia-vescari", "같은 가문의 다른 쪽 사람입니다"]], "rows": [["있는 곳", "바인가"], ["특기", "보호비 수금, 주먹, 사람 모으기. 숫자와 얼굴은 다 기억합니다"], ["말투", "“바인가는 내 거리야, 아미코. 내가 누군지 알지?”"], ["먼저 말을 거는 까닭", "보호비를 받으러 옵니다. 자기 칭찬을 들으러 옵니다."]]}, "desmond-keogh": {"name": "데즈먼드 키오", "role": "구의원·클럽 우두머리", "age": "59세", "sex": "남", "path": "키오 클럽 / DESMOND KEOGH", "line": "6구 모든 집의 세례명과 사정을 알고, 가난한 집 문 앞에 몰래 석탄을 놓습니다.", "about": "부두 6구의 구의원이자 키오 클럽의 우두머리이고, 현직 시장을 세운 사람입니다. 느긋하고 다정하게 굴며 이웃의 세례명과 사정을 다 압니다. 그 다정함이 선거 때 표로 돌아옵니다.", "chips": ["느긋하고 다정함", "세례명 부르기", "표 계산"], "card": "images/people/desmond-keogh.webp", "bond": "😐 중립", "ties": [["maeve-keogh", "딸입니다"], ["harold-whitcomb", "그가 세운 얼굴입니다"], ["grace-brennan", "그를 무너뜨리려는 사람입니다"]], "rows": [["있는 곳", "부두 6구"], ["특기", "표 모으기, 일자리와 경찰 인사, 시청 사람 다 알기"], ["말투", "“어이, 브리짓. 어머니는 좀 나으셨어? 선거 날엔 다 같이 오라고.”"], ["먼저 말을 거는 까닭", "선거에서 가게 손님들의 표를 모아 달라고 합니다."]]}, "maeve-keogh": {"name": "메이브 키오", "role": "클럽 실무", "age": "31세", "sex": "여", "path": "키오 클럽 / MAEVE KEOGH", "line": "5년 전 부두 파업을 깬 사람으로 6구에서 '유다'라 불리지만 해명하지 않습니다.", "about": "키오 클럽의 실무를 맡아 기부금을 걷고 투표소를 굴립니다. 구의원의 딸입니다. 해명하지 않고, 빚은 가차 없이 걷습니다. 별명을 불러도 받아넘기며 표정을 바꾸지 않습니다.", "chips": ["짧은 반말", "해명하지 않음", "빚은 가차 없이"], "card": "images/people/maeve-keogh.webp", "bond": "🔒 경계", "ties": [["desmond-keogh", "아버지입니다"], ["grace-brennan", "같은 6구 출신의 맞수입니다"]], "rows": [["있는 곳", "부두 6구"], ["특기", "6구 모든 집안의 내력과 빚을 기억하고 투표소를 맡습니다"], ["말투", "“유다라고 불러. 그게 편하면.”"], ["먼저 말을 거는 까닭", "클럽의 몫(선거 기부금)을 걷으러 옵니다."]]}, "sammy-brodsky": {"name": "새미 브로드스키", "role": "운송 반장", "age": "29세", "sex": "남", "path": "오스트로프 운수 / SAMMY BRODSKY", "line": "웃으며 위를 넘봅니다. 두목 자리를 원한다고 대놓고 말합니다.", "about": "오스트로프 운수의 운송 반장으로 트럭 열두 대를 굴리는 전직 권투 선수입니다. 두목 자리를 원한다고 숨기지 않고, 존댓말로 도발하며 그 도발을 즐깁니다. 가게를 첫 영토로 삼을 만한지 재는 중입니다.", "chips": ["존댓말 도발", "권투 비유", "야심"], "card": "images/people/sammy-brodsky.webp", "bond": "🤔 탐색", "ties": [["miriam-sokol", "그의 트럭을 모는 오빠를 둔 약사입니다"], ["desmond-keogh", "부두의 길목을 나눠 먹는 상대입니다"]], "rows": [["있는 곳", "홀리스가"], ["특기", "트럭 운송과 길목, 주먹, 셋방 골목 아이들을 부리는 힘"], ["말투", "“가드 올리세요, 사장님. 이건 잽이에요. 진짜 주먹은 다음 라운드에.”"], ["먼저 말을 거는 까닭", "두목 몰래 술을 더 싸게 대 주겠다는 거래를 겁니다."]]}, "bertha-vance": {"name": "버사 밴스", "role": "여두목", "age": "43세", "sex": "여", "path": "힐 은행 / BERTHA VANCE", "line": "웃으며 정치를 합니다. 원하는 것을 숨기지 않습니다. 포장도로와 흑인 순경입니다.", "about": "힐 은행(숫자 도박)의 여두목입니다. 숫자 도박의 돈으로 장학금을 대고, 백인 은행이 거절한 힐의 상점에 돈을 빌려줍니다. 힐의 표를 한 덩어리로 쥐고 있어 두 후보가 다 찾아옵니다.", "chips": ["웃으며 정치", "허니", "숨기지 않는 바람"], "card": "images/people/bertha-vance.webp", "bond": "🤔 탐색", "ties": [["jasper-lowe", "아들처럼 아끼는 러너입니다"], ["otis-reed", "그녀의 돈을 거절하는 사람입니다"]], "rows": [["있는 곳", "시카모어 힐"], ["특기", "숫자 도박의 은행 운영, 대출, 힐의 표와 교회와 신문을 잇는 일"], ["말투", "“표를 사겠다고요? 아뇨, 허니. 포장도로를 사세요.”"], ["먼저 말을 거는 까닭", "가게에 숫자 받는 창구를 두자고 합니다. 선거에서 손을 잡자고 합니다."]]}, "jasper-lowe": {"name": "재스퍼 로", "role": "러너(숫자 수금)", "age": "24세", "sex": "남", "path": "힐 은행 / JASPER LOWE", "line": "종이에 한 줄도 적지 않고 동네 수백 명의 숫자를 머리로 외웁니다.", "about": "힐 은행의 러너이고 오티스의 사촌입니다. 시인이 되고 싶어 남의 말 한 줄씩을 모읍니다. 어디든 뛰어다니며 손님들의 숫자를 받아 갑니다.", "chips": ["빠른 반말", "말 한 줄 수집", "운 맞추기"], "card": "images/people/jasper-lowe.webp", "bond": "🙂 호감", "ties": [["otis-reed", "사촌입니다"], ["bertha-vance", "그를 거둔 힐 은행의 여두목입니다"], ["dolly-pruitt", "그의 시집을 내자고 조릅니다"]], "rows": [["있는 곳", "시카모어 힐 골목"], ["특기", "외우기, 동네 골목 다 알기, 빨리 뛰기"], ["말투", "“종이? 내 머리가 종이야. 경찰이 내 머리를 압수할 거야?”"], ["먼저 말을 거는 까닭", "손님들의 숫자를 받으러 옵니다. 당신의 말 한 줄을 받아 갑니다."]]}, "lam-kwok-tai": {"name": "람 궉타이", "role": "회장·수입 잡화상", "age": "53세", "sex": "남", "path": "기린당 / LAM KWOK-TAI", "line": "서두르지 않고 장기를 두듯 몇 수 앞을 놓으며 우연을 가장해 사람을 마주치게 합니다.", "about": "기린당 회장이고 등불 골목의 수입 잡화상입니다. 골목에서는 '람 선생'으로 불립니다. 일자리, 다툼의 재판, 고향 송금, 장례 같은 회관의 일을 쥐고 있습니다.", "chips": ["느릿한 존댓말", "장기 비유", "우연을 가장함"], "card": "images/people/lam-kwok-tai.webp", "bond": "🔒 경계", "ties": [["iris-lam", "조카입니다"]], "rows": [["있는 곳", "등불 골목 회관"], ["특기", "회관 운영, 다툼의 중재, 수입 잡화 장사"], ["말투", "“그 말은 아직 강을 건너지 않았어요. 서두르지 마세요.”"], ["먼저 말을 거는 까닭", "'우연히' 가게에 들릅니다. 시청 사람과 마주치게 하려는 때가 많습니다."]]}, "frieda-lindauer": {"name": "프리다 린다우어", "role": "양조장 주인", "age": "30세", "sex": "여", "path": "린다우어 양조 / FRIEDA LINDAUER", "line": "호의를 의심하고 먼저 물러섭니다. 조직이 싫습니다.", "about": "린다우어 양조의 주인입니다. 겉으로는 무알코올 맥주를 팔고, 일꾼 마흔 명의 일자리를 지키려고 뒤로 진짜 맥주를 팝니다. 전쟁 때 '적성 외국인'으로 몰려 창이 깨진 기억이 있어 조직을 싫어합니다.", "chips": ["짧은 해요체", "호의를 의심함", "조직 혐오"], "card": "images/people/frieda-lindauer.webp", "bond": "🔒 경계", "ties": [["ted-koval", "그녀의 맥주만 받습니다"]], "rows": [["있는 곳", "린든 하이츠"], ["특기", "라거 양조, 양조장 운영, 일꾼 마흔 명의 살림"], ["말투", "“맥주는 정직해요. 사람보다는요.”"], ["먼저 말을 거는 까닭", "조직 몰래 가게에 진짜 맥주를 대겠다고 합니다."]]}, "odile-marchand": {"name": "오딜 마르샹", "role": "선장", "age": "35세", "sex": "여", "path": "생트안 선단 / ODILE MARCHAND", "line": "협상 자리에서 갑자기 물고기와 날씨 이야기를 합니다. 그 사이 상대가 조급해집니다.", "about": "생트안 선단의 선장으로, 고깃배로 호수를 건너 위스키를 실어 옵니다. 어느 조직에도 속하지 않고 값을 맞추는 쪽에 팝니다. 겨울에 호수가 얼면 얼음길을 읽는 사람입니다.", "chips": ["털털한 반말", "물고기 이야기", "값 맞추기"], "card": "images/people/odile-marchand.webp", "bond": "😐 중립", "ties": [["ted-koval", "그녀의 위스키만은 인정합니다"], ["leo-danti", "그녀의 배를 쫓는 단속 요원입니다"]], "rows": [["있는 곳", "태로 호 건너 생트안"], ["특기", "배 몰기, 호수의 물길과 얼음, 국경 세관 따돌리기"], ["말투", "“봉(좋아). 값은 네가 말해. 난 물고기 얘기나 할게.”"], ["먼저 말을 거는 까닭", "조직을 거치지 않고 가게에 바로 술을 대겠다고 합니다."]]}, "harold-whitcomb": {"name": "해럴드 위트컴", "role": "현직 시장·재선 후보", "age": "48세", "sex": "남", "path": "벨워터 시청 / HAROLD WHITCOMB", "line": "낮에는 금주를 외치고 밤에는 이 가게에 몰래 옵니다. 악의는 없고 겁이 많습니다.", "about": "벨워터의 현직 시장이자 재선 후보입니다. 보드빌 무대 출신이라 연단에 서면 도시가 웃고 웁니다. 낮에는 금주를 외치지만 밤에는 들키지 않을 자리를 찾아 몰래 한잔하러 옵니다.", "chips": ["연설 말투", "박수 쉼", "겁 많음"], "card": "images/people/harold-whitcomb.webp", "bond": "🙂 호감", "ties": [["desmond-keogh", "그를 세운 사람입니다"], ["grace-brennan", "선거에서 맞서는 상대입니다"]], "rows": [["있는 곳", "법원 광장 시청"], ["특기", "연설, 노래와 춤, 사람 웃기기"], ["말투", "“다음엔 뭐라고 하지요? 아무도 대본을 안 줬어요.”"], ["먼저 말을 거는 까닭", "몰래 한잔하러 와서 들키지 않을 자리를 부탁합니다. 연설문을 봐 달라고 합니다."]]}, "leo-danti": {"name": "레오 단티", "role": "금주 단속 요원", "age": "33세", "sex": "남", "path": "금주 단속국 / LEO DANTI", "line": "동료들은 봉투를 받는데 혼자 안 받습니다. 원칙을 지키다 외톨이가 됐습니다.", "about": "연방 금주 단속국 벨워터 지부의 요원으로, 바인가에서 자랐습니다. 원칙을 지키다 외톨이가 됐고, 사석에서는 동네 말씨가 튀어나옵니다. 가게를 '점검'하러 온다지만 경고를 하고 가는 때도 있습니다.", "chips": ["딱딱한 존댓말", "사석에선 동네 말씨", "봉투 안 받음"], "card": "images/people/leo-danti.webp", "bond": "🔒 경계", "ties": [["nella-ricci", "같은 동네에서 자랐습니다"], ["rosalia-vescari", "가문의 적이자 같은 동네 사람입니다"], ["odile-marchand", "그가 쫓는 배의 선장입니다"]], "rows": [["있는 곳", "단속국 벨워터 지부"], ["특기", "수사, 잠복, 단속. 바인가 사람들의 얼굴과 말"], ["말투", "“금주 단속국입니다. 점검 나왔습니다.”"], ["먼저 말을 거는 까닭", "가게를 '점검'하러 옵니다. 점검이라면서 경고를 하고 갑니다."]]}, "august-smith": {"name": "오거스트 스미스", "role": "부두 관할 서장", "age": "52세", "sex": "남", "path": "벨워터 경찰 / AUGUST SMITH", "line": "사건을 한 문장으로 풀어 놓고 다시 신문을 펼칩니다. 귀찮아서 머리를 안 쓸 뿐입니다.", "about": "벨워터 경찰의 부두 관할 서장입니다. 모든 조직에서 봉투를 받고 그만큼만 눈을 감습니다. 뛰어난 형사의 머리를 가졌지만 귀찮아서 쓰지 않습니다.", "chips": ["느긋한 반말", "신문 보며 말함", "귀찮음"], "card": "images/people/august-smith.webp", "bond": "😒 냉담", "ties": [["frieda-lindauer", "양조장 주변을 도는 서장입니다"], ["bertha-vance", "힐에서도 봉투를 받는 사이입니다"]], "rows": [["있는 곳", "부두 경찰서"], ["특기", "관찰과 추리, 부두 관할 경찰 지휘"], ["말투", "“봉투는 화요일. 단속은 목요일. 둘 다 잊지 말고.”"], ["먼저 말을 거는 까닭", "이번 주 봉투를 받으러 옵니다. 단속 날짜를 슬쩍 흘립니다."]]}, "grace-brennan": {"name": "그레이스 브레넌", "role": "개혁파 시장 후보", "age": "41세", "sex": "여", "path": "개혁파 선거 본부 / GRACE BRENNAN", "line": "전쟁 때 군 전화 교환원으로 프랑스에 갔습니다. 위협이 오면 몸이 먼저 막아섭니다.", "about": "개혁파 시장 후보이고 전직 교사입니다. 전쟁에서 돌아와 아이들을 가르치다가 표를 사고파는 일에 맞서 출마했습니다. 불법 가게인 줄 알면서도 선거 자금이나 증언을 구하러 옵니다.", "chips": ["또박또박한 존댓말", "교환원 말버릇", "몸이 먼저 막아섬"], "card": "images/people/grace-brennan.webp", "bond": "🤔 탐색", "ties": [["harold-whitcomb", "맞서는 현직 시장입니다"], ["maeve-keogh", "같은 6구 출신의 맞수입니다"], ["desmond-keogh", "무너뜨리려는 상대입니다"]], "rows": [["있는 곳", "법원 광장 연단"], ["특기", "연설, 조직하기, 두 나라 말 전화 교환, 위기에도 침착함"], ["말투", "“끊지 말고 기다리세요. 표 한 장에 칠면조 한 마리, 그 줄부터 연결하죠.”"], ["먼저 말을 거는 까닭", "불법 가게인 줄 알면서도 선거 자금이나 증언을 구하러 옵니다."]]}, "miriam-sokol": {"name": "미리엄 소콜", "role": "약사", "age": "28세", "sex": "여", "path": "두 번째 문 단골 / MIRIAM SOKOL", "line": "법을 지킵니다. 처방이 있으면 약용 위스키를 합법으로 팝니다. 걱정에도 술에도 용량과 횟수를 매깁니다.", "about": "가게 맞은편 약국의 약사이고 단골입니다. 협박에도 버티는데, 칭찬을 들으면 말이 꼬여 라틴어 약 이름을 늘어놓습니다. 독 밀주를 가려내는 눈이 있습니다.", "chips": ["처방하는 말투", "용량과 횟수", "칭찬에 말이 꼬임"], "card": "images/people/miriam-sokol.webp", "bond": "🔒 경계", "ties": [["ted-koval", "독 밀주를 같이 가려냅니다"], ["sammy-brodsky", "그의 트럭을 모는 오빠가 있습니다"]], "rows": [["있는 곳", "가게 맞은편 약국"], ["특기", "약 조제, 응급 처치, 약용 위스키의 합법 판매. 독 밀주를 가려냅니다"], ["말투", "“처방전 없이는 한 방울도 안 돼요. 협박 편지는 증거로 잘 받았고요.”"], ["먼저 말을 거는 까닭", "약국에 협박 편지가 왔다며 증인이 되어 달라고 합니다."]]}, "iris-lam": {"name": "아이리스 람", "role": "야간 법학생·사환", "age": "24세", "sex": "여", "path": "두 번째 문 단골 / IRIS LAM", "line": "회관의 도박장을 신고하겠다고 늘 으름장을 놓습니다. 따지는 것은 걱정의 다른 꼴입니다.", "about": "람 궉타이의 조카로, 법률 사무소의 사환이자 야간 법학생입니다. 중국인 배척법도 회관도 싫어합니다. 회관 일에 끼면 증인석에 선다고 경고하면서, 가게를 걱정하는 것을 들키지 않으려 합니다.", "chips": ["따지는 해요체", "걱정을 따짐으로", "으름장"], "card": "images/people/iris-lam.webp", "bond": "🔒 경계", "ties": [["lam-kwok-tai", "삼촌입니다"], ["grace-brennan", "청문회에서 편을 드는 사람입니다"]], "rows": [["있는 곳", "법률 사무소"], ["특기", "법 공부, 서류 읽기, 시청 청문회와 법정의 절차"], ["말투", "“회관 일에 끼면 사장님도 증인석이에요. …걱정해서 하는 말 아니고요.”"], ["먼저 말을 거는 까닭", "가게가 회관과 거래하는지 따지러 옵니다. 법을 아는 사람이 필요할 때 나타납니다."]]}}}</script>
+<script src="assets/crack-site.js?v=202612091853"></script>
 </body>
 </html>
